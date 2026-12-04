@@ -8,7 +8,8 @@ Interfaz web en **Next.js** para explorar el catálogo open-source de herramient
 - **Filtros combinables** por categoría (con conteo dinámico), lenguaje, licencia, demos/webs y favoritos.
 - **⭐ Favoritos persistentes** (`localStorage` sincronizado entre pestañas) con copia rápida de comandos CLI en lote.
 - **⚖️ Comparador lado a lado** de hasta 3 herramientas con indicadores de mejor puntuación y estrellas.
-- **🔗 URLs compartibles** sincronizadas en tiempo real para vistas filtradas (`?cat=mcp&lang=TypeScript`), fichas (`?proyecto=opencode`) y comparativas (`?comparar=opencode,codex,gemini-cli`).
+- **📊 Panel de Insights** (`?vista=insights`) con gráficos interactivos de categorías, lenguajes, licencias (donut SVG), distribución por puntuación y Top 10 clicables.
+- **🔗 URLs compartibles** sincronizadas en tiempo real para vistas filtradas (`?cat=mcp&lang=TypeScript`), insights (`?vista=insights`), fichas (`?proyecto=opencode`) y comparativas (`?comparar=opencode,codex,gemini-cli`).
 - **Ficha detallada** en modal con comandos rápidos listos para copiar (`colmena info`, `colmena clone`, `git clone`), enlaces a GitHub/demo y proyectos relacionados.
 - **Descubrimiento aleatorio** con el botón **🎲 Aleatorio**.
 
