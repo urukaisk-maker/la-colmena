@@ -14,6 +14,7 @@ import {
   matchesBaseFilters,
 } from '@/lib/catalogo';
 import {
+  addFavorites,
   clearFavorites,
   toggleFavorite,
   useFavorites,
@@ -31,6 +32,7 @@ import { ProjectModal } from '@/components/ProjectModal';
 import { CompareTray } from '@/components/CompareTray';
 import { CompareModal } from '@/components/CompareModal';
 import { InsightsPanel } from '@/components/InsightsPanel';
+import { StackBuilder } from '@/components/StackBuilder';
 
 type ColmenaHubProps = {
   proyectos: Proyecto[];
@@ -86,6 +88,7 @@ export function ColmenaHub({ proyectos }: ColmenaHubProps) {
 
   const {
     vista,
+    stackId,
     busqueda,
     categoria,
     licencia,
@@ -318,6 +321,12 @@ export function ColmenaHub({ proyectos }: ColmenaHubProps) {
     ? buildShareUrl({ ...DEFAULT_URL_STATE, proyectoId: proyectoActivo.id })
     : '';
 
+  const stackShareUrl = buildShareUrl({
+    ...DEFAULT_URL_STATE,
+    vista: 'stacks',
+    stackId: stackId ?? 'vibe-coding',
+  });
+
   return (
     <>
       <header className="header">
@@ -342,6 +351,14 @@ export function ColmenaHub({ proyectos }: ColmenaHubProps) {
               </button>
               <button
                 type="button"
+                className={`view-tab ${vista === 'stacks' ? 'activo' : ''}`}
+                aria-pressed={vista === 'stacks'}
+                onClick={() => patchState({ vista: 'stacks' })}
+              >
+                🧭 Stacks
+              </button>
+              <button
+                type="button"
                 className={`view-tab ${vista === 'insights' ? 'activo' : ''}`}
                 aria-pressed={vista === 'insights'}
                 onClick={() => patchState({ vista: 'insights' })}
@@ -362,7 +379,7 @@ export function ColmenaHub({ proyectos }: ColmenaHubProps) {
                 patchState({
                   vista: 'catalogo',
                   soloFavoritos:
-                    vista === 'insights' ? true : !soloFavoritos,
+                    vista !== 'catalogo' ? true : !soloFavoritos,
                 })
               }
               title="Ver tus herramientas guardadas en favoritos"
@@ -392,7 +409,29 @@ export function ColmenaHub({ proyectos }: ColmenaHubProps) {
       </header>
 
       <main className={`main ${proyectosComparados.length > 0 ? 'has-tray' : ''}`}>
-        {vista === 'insights' ? (
+        {vista === 'stacks' ? (
+          <StackBuilder
+            proyectos={proyectos}
+            activeStackId={stackId}
+            favoritosSet={favoritosSet}
+            shareUrl={stackShareUrl}
+            onSelectStackId={(id) =>
+              patchState({ vista: 'stacks', stackId: id })
+            }
+            onSelectProyecto={(proj) =>
+              patchState({ proyectoId: proj.id, comparadorAbierto: false })
+            }
+            onSaveStackFavorites={(ids) => addFavorites(ids)}
+            onCompareStack={(ids) =>
+              patchState({
+                compararIds: ids.slice(0, 3),
+                comparadorAbierto: true,
+                proyectoId: null,
+              })
+            }
+            onBackToCatalog={() => patchState({ vista: 'catalogo' })}
+          />
+        ) : vista === 'insights' ? (
           <InsightsPanel
             proyectos={proyectos}
             onFilterCategoria={(cat) =>
