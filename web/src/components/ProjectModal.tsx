@@ -13,22 +13,35 @@ import {
 type ProjectModalProps = {
   proyecto: Proyecto;
   relacionados: Proyecto[];
+  isFavorite: boolean;
+  isCompared: boolean;
+  compareFull: boolean;
+  shareUrl: string;
   onClose: () => void;
   onSelectProyecto: (proyecto: Proyecto) => void;
   onSelectCategoria: (categoria: string) => void;
   onSelectLenguaje: (lenguaje: string) => void;
+  onToggleFavorite: (id: string) => void;
+  onToggleCompare: (id: string) => void;
 };
 
 export function ProjectModal({
   proyecto,
   relacionados,
+  isFavorite,
+  isCompared,
+  compareFull,
+  shareUrl,
   onClose,
   onSelectProyecto,
   onSelectCategoria,
   onSelectLenguaje,
+  onToggleFavorite,
+  onToggleCompare,
 }: ProjectModalProps) {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [enlaceCopiado, setEnlaceCopiado] = useState(false);
 
   const categoria = getCategoriaInfo(proyecto.categoria);
   const tier = getScoreTier(proyecto.score);
@@ -59,6 +72,16 @@ export function ProjectModal({
       window.setTimeout(() => {
         setCopiedKey((current) => (current === key ? null : current));
       }, 1800);
+    } catch {
+      // Clipboard API no disponible
+    }
+  };
+
+  const copiarEnlace = async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setEnlaceCopiado(true);
+      window.setTimeout(() => setEnlaceCopiado(false), 1800);
     } catch {
       // Clipboard API no disponible
     }
@@ -119,15 +142,62 @@ export function ProjectModal({
             </h2>
           </div>
 
-          <button
-            ref={closeBtnRef}
-            type="button"
-            className="modal-close"
-            onClick={onClose}
-            aria-label="Cerrar detalle del proyecto"
-          >
-            ✕
-          </button>
+          <div className="modal-header-actions">
+            <button
+              type="button"
+              className={`icon-btn ${isFavorite ? 'fav-active' : ''}`}
+              onClick={() => onToggleFavorite(proyecto.id)}
+              aria-pressed={isFavorite}
+              aria-label={
+                isFavorite ? 'Quitar de favoritos' : 'Guardar en favoritos'
+              }
+              title={isFavorite ? 'Quitar de favoritos' : 'Guardar en favoritos'}
+            >
+              {isFavorite ? '★' : '☆'}
+            </button>
+
+            <button
+              type="button"
+              className={`icon-btn ${isCompared ? 'compare-active' : ''}`}
+              disabled={!isCompared && compareFull}
+              onClick={() => onToggleCompare(proyecto.id)}
+              aria-pressed={isCompared}
+              aria-label={
+                isCompared
+                  ? 'Quitar del comparador'
+                  : 'Añadir al comparador'
+              }
+              title={
+                isCompared
+                  ? 'Quitar del comparador'
+                  : compareFull
+                    ? 'Máximo 3 herramientas en el comparador'
+                    : 'Añadir al comparador'
+              }
+            >
+              ⚖️
+            </button>
+
+            <button
+              type="button"
+              className={`icon-btn ${enlaceCopiado ? 'btn-copied' : ''}`}
+              onClick={copiarEnlace}
+              aria-label="Copiar enlace directo a este proyecto"
+              title={enlaceCopiado ? 'Enlace copiado' : 'Copiar enlace directo'}
+            >
+              {enlaceCopiado ? '✓' : '🔗'}
+            </button>
+
+            <button
+              ref={closeBtnRef}
+              type="button"
+              className="modal-close"
+              onClick={onClose}
+              aria-label="Cerrar detalle del proyecto"
+            >
+              ✕
+            </button>
+          </div>
         </div>
 
         <p className="modal-desc">{proyecto.descripcion}</p>

@@ -12,16 +12,26 @@ import {
 
 type ProjectCardProps = {
   proyecto: Proyecto;
+  isFavorite: boolean;
+  isCompared: boolean;
+  compareFull: boolean;
   onSelect: (proyecto: Proyecto) => void;
   onSelectCategoria: (categoria: string) => void;
   onSelectLenguaje: (lenguaje: string) => void;
+  onToggleFavorite: (id: string) => void;
+  onToggleCompare: (id: string) => void;
 };
 
 export function ProjectCard({
   proyecto,
+  isFavorite,
+  isCompared,
+  compareFull,
   onSelect,
   onSelectCategoria,
   onSelectLenguaje,
+  onToggleFavorite,
+  onToggleCompare,
 }: ProjectCardProps) {
   const [copiado, setCopiado] = useState(false);
   const categoria = getCategoriaInfo(proyecto.categoria);
@@ -39,26 +49,32 @@ export function ProjectCard({
   };
 
   return (
-    <article className={`card ${proyecto.url ? 'has-url' : ''}`}>
-      <button
-        type="button"
-        className="card-body-btn"
-        onClick={() => onSelect(proyecto)}
-        aria-label={`Ver detalles de ${proyecto.nombre}`}
-      >
-        <div className="card-header">
-          <h3 className="card-titulo">{proyecto.nombre}</h3>
-          <span
-            className={`card-score score-${tier.id}`}
-            title={`Puntuación ${proyecto.score}/100 · ${tier.label}`}
-            aria-label={`Puntuación ${proyecto.score} sobre 100`}
-          >
-            {proyecto.score}
-          </span>
-        </div>
+    <article
+      className={`card ${proyecto.url ? 'has-url' : ''} ${
+        isCompared ? 'card-compared' : ''
+      }`}
+    >
+      <div className="card-top-bar">
+        <button
+          type="button"
+          className="card-body-btn"
+          onClick={() => onSelect(proyecto)}
+          aria-label={`Ver detalles de ${proyecto.nombre}`}
+        >
+          <div className="card-header">
+            <h3 className="card-titulo">{proyecto.nombre}</h3>
+            <span
+              className={`card-score score-${tier.id}`}
+              title={`Puntuación ${proyecto.score}/100 · ${tier.label}`}
+              aria-label={`Puntuación ${proyecto.score} sobre 100`}
+            >
+              {proyecto.score}
+            </span>
+          </div>
 
-        <p className="card-desc">{proyecto.descripcion}</p>
-      </button>
+          <p className="card-desc">{proyecto.descripcion}</p>
+        </button>
+      </div>
 
       <div className="card-footer">
         <div className="card-meta">
@@ -103,12 +119,49 @@ export function ProjectCard({
         <div className="card-actions">
           <button
             type="button"
+            className={`card-icon-btn ${isFavorite ? 'fav-active' : ''}`}
+            onClick={() => onToggleFavorite(proyecto.id)}
+            aria-pressed={isFavorite}
+            aria-label={
+              isFavorite
+                ? `Quitar ${proyecto.nombre} de favoritos`
+                : `Guardar ${proyecto.nombre} en favoritos`
+            }
+            title={isFavorite ? 'Quitar de favoritos' : 'Guardar en favoritos'}
+          >
+            {isFavorite ? '★' : '☆'}
+          </button>
+
+          <button
+            type="button"
+            className={`card-icon-btn ${isCompared ? 'compare-active' : ''}`}
+            disabled={!isCompared && compareFull}
+            onClick={() => onToggleCompare(proyecto.id)}
+            aria-pressed={isCompared}
+            aria-label={
+              isCompared
+                ? `Quitar ${proyecto.nombre} del comparador`
+                : `Añadir ${proyecto.nombre} al comparador`
+            }
+            title={
+              isCompared
+                ? 'Quitar del comparador'
+                : compareFull
+                  ? 'Máximo 3 herramientas en el comparador'
+                  : 'Comparar lado a lado'
+            }
+          >
+            {isCompared ? '✓ ⚖️' : '⚖️'}
+          </button>
+
+          <button
+            type="button"
             className={`card-action-btn ${copiado ? 'copied' : ''}`}
             onClick={handleCopyCli}
             title={`Copiar comando: ${cliCmd}`}
             aria-label={`Copiar comando ${cliCmd}`}
           >
-            {copiado ? '✓ Copiado' : '$ CLI'}
+            {copiado ? '✓' : '$ CLI'}
           </button>
 
           {proyecto.web && (
