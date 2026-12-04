@@ -13,7 +13,7 @@ La Colmena es un ecosistema de dos herramientas sincronizadas que trabajan junta
 1. **CLI `colmena`** — Comando de terminal con modo interactivo y salida JSON para explorar, filtrar, buscar y clonar repositorios open-source.
 2. **Hub Web (`web/`)** — Interfaz visual en Next.js (estética oscura + ámbar) con búsqueda instantánea, filtros combinables por categoría, lenguaje y licencia, vista detallada en modal y comandos CLI listos para copiar.
 
-Ambas comparten el mismo catálogo generado desde `scripts/seed.mjs` (`data/proyectos.json` y `web/src/data/proyectos.json`), con **117 proyectos** organizados en **19 categorías** (**116 repositorios de GitHub verificados** y **55 enlaces directos a demos/webs**).
+Ambas comparten el mismo catálogo generado desde `scripts/seed.mjs` (`data/proyectos.json` y `web/src/data/proyectos.json`), con **117 proyectos** organizados en **19 categorías** (**117 repositorios de GitHub verificados** y **55 enlaces directos a demos/webs**).
 
 - 🌐 **Hub Web en producción:** https://la-colmena-beige.vercel.app
 - 📦 **Repositorio:** https://github.com/urukaisk-maker/la-colmena

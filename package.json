@@ -6,6 +6,32 @@
   "bin": {
     "colmena": "./src/index.js"
   },
+  "files": [
+    "src/",
+    "data/proyectos.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "vibe-coding",
+    "ai",
+    "coding-agents",
+    "mcp",
+    "cli",
+    "open-source",
+    "la-colmena"
+  ],
+  "homepage": "https://la-colmena-beige.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/urukaisk-maker/la-colmena.git"
+  },
+  "bugs": {
+    "url": "https://github.com/urukaisk-maker/la-colmena/issues"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "scripts": {
     "start": "node src/index.js",
     "seed": "node scripts/seed.mjs",
@@ -22,6 +48,6 @@
     "commander": "^12.1.0"
   },
   "devDependencies": {
-    "vitest": "^2.0.0"
+    "vitest": "^5.1.2"
   }
 }

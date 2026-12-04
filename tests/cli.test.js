@@ -66,14 +66,11 @@ describe('Catálogo de proyectos', () => {
     }
   });
 
-  it('las URLs de repositorio y web deben tener formato https válido', () => {
-    const conUrl = proyectos.filter((p) => p.url);
-    expect(conUrl.length).toBeGreaterThanOrEqual(110);
+  it('todos los proyectos deben tener URL de repositorio https válida', () => {
     for (const p of proyectos) {
-      if (p.url) {
-        expect(() => new URL(p.url)).not.toThrow();
-        expect(p.url.startsWith('https://')).toBe(true);
-      }
+      expect(typeof p.url).toBe('string');
+      expect(() => new URL(p.url)).not.toThrow();
+      expect(p.url.startsWith('https://')).toBe(true);
       if (p.web) {
         expect(() => new URL(p.web)).not.toThrow();
         expect(p.web.startsWith('https://') || p.web.startsWith('http://')).toBe(true);
