@@ -15,6 +15,7 @@ import {
   parseTopOption,
   resolverDestinoClone,
 } from '../src/catalogo.js';
+import { construirStack, obtenerStacks } from '../src/stacks.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = join(__dirname, '..');
@@ -209,5 +210,35 @@ describe('CLI end-to-end (src/index.js)', () => {
     const rand = runCli(['random', '--categoria', 'mcp', '--json']);
     expect(rand.status).toBe(0);
     expect(JSON.parse(rand.stdout).categoria).toBe('mcp');
+  });
+
+  it('stack lista recetas, resuelve candidatos válidos y prioriza preferencias', () => {
+    const stacks = obtenerStacks();
+    const idsSet = new Set(proyectos.map((p) => p.id));
+    expect(stacks.length).toBeGreaterThanOrEqual(5);
+
+    for (const s of stacks) {
+      for (const slot of s.slots) {
+        for (const candId of slot.candidatos) {
+          expect(idsSet.has(candId)).toBe(true);
+        }
+      }
+    }
+
+    const built = construirStack(proyectos, 'rag-docs', { lenguaje: 'Python', soloMit: true });
+    expect(built).not.toBeNull();
+    expect(built.slots.length).toBeGreaterThanOrEqual(3);
+    expect(built.comandosClone.length).toBe(built.slots.length);
+
+    const listRes = runCli(['stack', '--json']);
+    expect(listRes.status).toBe(0);
+    expect(JSON.parse(listRes.stdout).length).toBe(stacks.length);
+
+    const detailRes = runCli(['stack', 'vibe-coding', '--json']);
+    expect(detailRes.status).toBe(0);
+    expect(JSON.parse(detailRes.stdout).id).toBe('vibe-coding');
+
+    const failRes = runCli(['stack', 'no-existe-xyz']);
+    expect(failRes.status).toBe(1);
   });
 });

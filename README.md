@@ -63,6 +63,8 @@ colmena categorias                    # 📂 Categorías con slug y conteo
 colmena clone opencode -d ./tools     # 📥 Clona el repositorio desde GitHub de forma segura
 colmena random                        # 🎲 Descubre un proyecto aleatorio (-c <cat> opcional)
 colmena stats                         # 📊 Estadísticas globales del catálogo
+colmena stack                         # 🧭 Lista stacks recomendados por objetivo
+colmena stack saas-ia -l TypeScript   # 🏗️ Arma un stack personalizado listo para clonar
 ```
 
 > 💡 Todos los comandos de consulta (`list`, `search`, `info`, `categorias`, `random`, `stats`) aceptan `--json` para integrarlos en scripts o pipelines.

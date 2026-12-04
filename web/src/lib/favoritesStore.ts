@@ -67,6 +67,11 @@ export function toggleFavorite(id: string) {
   }
 }
 
+export function addFavorites(ids: string[]) {
+  const current = readFavorites();
+  writeFavorites([...current, ...ids]);
+}
+
 export function clearFavorites() {
   writeFavorites([]);
 }

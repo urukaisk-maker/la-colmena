@@ -3,13 +3,16 @@
 import { useSyncExternalStore } from 'react';
 import type { OrdenCampo } from '@/lib/catalogo';
 
+import { VALID_STACK_IDS } from '@/lib/stacks';
+
 const URL_CHANGE_EVENT = 'colmena:url-change';
 const VALID_SORTS: readonly OrdenCampo[] = ['score', 'estrellas', 'nombre'];
 
-export type VistaHub = 'catalogo' | 'insights';
+export type VistaHub = 'catalogo' | 'stacks' | 'insights';
 
 export type HubUrlState = {
   vista: VistaHub;
+  stackId: string | null;
   busqueda: string;
   categoria: string | null;
   licencia: string | null;
@@ -25,6 +28,7 @@ export type HubUrlState = {
 
 export const DEFAULT_URL_STATE: HubUrlState = {
   vista: 'catalogo',
+  stackId: null,
   busqueda: '',
   categoria: null,
   licencia: null,
@@ -67,8 +71,12 @@ export function parseUrlState(
   if (!search) return DEFAULT_URL_STATE;
   const params = new URLSearchParams(search);
 
+  const rawVista = params.get('vista');
   const vista: VistaHub =
-    params.get('vista') === 'insights' ? 'insights' : 'catalogo';
+    rawVista === 'insights' || rawVista === 'stacks' ? rawVista : 'catalogo';
+
+  const rawStack = params.get('stack');
+  const stackId = rawStack && VALID_STACK_IDS.has(rawStack) ? rawStack : null;
 
   const busqueda = params.get('q') ?? '';
   const rawCat = params.get('cat');
@@ -113,6 +121,7 @@ export function parseUrlState(
 
   return {
     vista,
+    stackId,
     busqueda,
     categoria,
     licencia,
@@ -130,7 +139,10 @@ export function parseUrlState(
 export function buildUrlSearch(state: HubUrlState): string {
   const params = new URLSearchParams();
 
-  if (state.vista === 'insights') params.set('vista', 'insights');
+  if (state.vista !== 'catalogo') params.set('vista', state.vista);
+  if (state.vista === 'stacks' && state.stackId) {
+    params.set('stack', state.stackId);
+  }
   if (state.busqueda.trim()) params.set('q', state.busqueda);
   if (state.categoria) params.set('cat', state.categoria);
   if (state.lenguaje) params.set('lang', state.lenguaje);

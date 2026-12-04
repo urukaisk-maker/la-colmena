@@ -15,6 +15,7 @@ import {
   parseTopOption,
   resolverDestinoClone,
 } from './catalogo.js';
+import { construirStack, obtenerStacks } from './stacks.js';
 
 const proyectos = cargarProyectos();
 
@@ -72,6 +73,7 @@ async function menuPrincipal() {
       message: '🐝 La Colmena — ¿Qué quieres hacer?',
       choices: [
         { name: '📚 Explorar por categoría', value: 'categorias' },
+        { name: '🧭 Recomendador de Stack', value: 'stacks' },
         { name: '🔍 Buscar por texto', value: 'buscar' },
         { name: '🏆 Top 10 por score', value: 'top' },
         { name: '🎲 Proyecto aleatorio', value: 'aleatorio' },
@@ -86,6 +88,7 @@ async function menuPrincipal() {
     }
 
     if (opcion === 'categorias') await explorarCategorias();
+    else if (opcion === 'stacks') await explorarStacksInteractivo();
     else if (opcion === 'buscar') await buscarProyectoInteractivo();
     else if (opcion === 'top') await mostrarTop(10);
     else if (opcion === 'aleatorio') await proyectoAleatorio();
@@ -211,6 +214,80 @@ async function mostrarEstadisticasInteractivo() {
     message: 'Pulsa Enter para volver',
     choices: [{ name: '⬅️  Volver al menú', value: 'volver' }],
   });
+}
+
+function imprimirStack(stack) {
+  console.log(`\n${'═'.repeat(66)}`);
+  console.log(`${stack.emoji} ${stack.nombre}  (${stack.nivel})`);
+  console.log(`${'═'.repeat(66)}`);
+  console.log(`  ${stack.resumen}`);
+  console.log(
+    `  🏅 Score medio: ${stack.mediaScore}/100  ·  ⭐ Estrellas combinadas: ${formatStars(stack.totalEstrellas)}\n`
+  );
+
+  stack.slots.forEach((slot, idx) => {
+    const p = slot.recomendado;
+    if (!p) return;
+    console.log(`  ${idx + 1}. ${slot.rol}`);
+    console.log(`     ${slot.razon}`);
+    console.log(
+      `     → [${String(p.score).padStart(2)}] ${p.nombre}  ⭐ ${formatStars(p.estrellas)}  · ${p.lenguaje || '-'} · ${p.licencia}`
+    );
+    if (p.url) console.log(`       🔗 ${p.url}`);
+    if (slot.alternativas.length) {
+      console.log(
+        `       Alternativas: ${slot.alternativas.map((a) => a.id).join(', ')}`
+      );
+    }
+    console.log();
+  });
+
+  console.log('  📥 Clonar todo el stack:');
+  for (const cmd of stack.comandosClone) {
+    console.log(`     ${cmd}`);
+  }
+  console.log(`${'═'.repeat(66)}\n`);
+}
+
+async function explorarStacksInteractivo() {
+  const stacks = obtenerStacks();
+  while (true) {
+    const elegido = await select({
+      message: '🧭 ¿Qué quieres construir?',
+      choices: [
+        ...stacks.map((s) => ({
+          name: `${s.emoji} ${s.nombre.padEnd(32)} (${s.nivel})`,
+          value: s.id,
+        })),
+        new Separator(),
+        { name: '⬅️  Volver al menú', value: '__back__' },
+      ],
+    });
+
+    if (elegido === '__back__') return;
+
+    const stack = construirStack(proyectos, elegido);
+    if (!stack) continue;
+    imprimirStack(stack);
+
+    const accion = await select({
+      message: '¿Quieres inspeccionar alguna herramienta de este stack?',
+      choices: [
+        { name: '⬅️  Elegir otro stack', value: '__back__' },
+        ...stack.slots
+          .filter((s) => s.recomendado)
+          .map((s) => ({
+            name: `🔎 ${s.rol}: ${s.recomendado.nombre}`,
+            value: s.recomendado.id,
+          })),
+      ],
+    });
+
+    if (accion !== '__back__') {
+      const p = proyectos.find((x) => x.id === accion);
+      if (p) await verProyecto(p);
+    }
+  }
 }
 
 async function verProyecto(p) {
@@ -451,6 +528,61 @@ program
       return;
     }
     imprimirEstadisticas();
+  });
+
+program
+  .command('stack [id]')
+  .description('Recomienda un stack open-source listo para clonar según tu objetivo')
+  .option('-l, --lenguaje <lang>', 'Priorizar un lenguaje (TypeScript, Python, Go...)')
+  .option('--mit', 'Priorizar herramientas con licencia MIT')
+  .option('--json', 'Salida en formato JSON')
+  .action((id, opts) => {
+    const stacks = obtenerStacks();
+    if (!id) {
+      if (opts.json) {
+        console.log(
+          JSON.stringify(
+            stacks.map((s) => ({
+              id: s.id,
+              nombre: s.nombre,
+              nivel: s.nivel,
+              resumen: s.resumen,
+              capas: s.slots.length,
+            })),
+            null,
+            2
+          )
+        );
+        return;
+      }
+      console.log('\n🧭 Stacks recomendados en La Colmena:\n');
+      for (const s of stacks) {
+        console.log(`  ${s.id.padEnd(15)} ${s.emoji} ${s.nombre}`);
+        console.log(`  ${' '.repeat(15)} ${s.resumen}\n`);
+      }
+      console.log('  Usa: colmena stack <id>  (ej: colmena stack vibe-coding)\n');
+      return;
+    }
+
+    const stack = construirStack(proyectos, id, {
+      lenguaje: opts.lenguaje,
+      soloMit: opts.mit,
+    });
+
+    if (!stack) {
+      console.error(`🐝 Stack "${id}" no encontrado.`);
+      console.error(
+        `   Stacks disponibles: ${stacks.map((s) => s.id).join(', ')}`
+      );
+      process.exit(1);
+    }
+
+    if (opts.json) {
+      console.log(JSON.stringify(stack, null, 2));
+      return;
+    }
+
+    imprimirStack(stack);
   });
 
 program
