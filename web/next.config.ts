@@ -1,12 +1,10 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   turbopack: {
     root: __dirname,
   },
-  experimental: {
-    // nada especial
-  },
+  allowedDevOrigins: ['*.e2b.app'],
 };
 
 export default nextConfig;

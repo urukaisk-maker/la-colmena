@@ -8,7 +8,12 @@
   },
   "scripts": {
     "start": "node src/index.js",
-    "test": "vitest run"
+    "seed": "node scripts/seed.mjs",
+    "test": "vitest run",
+    "web:dev": "npm --prefix web run dev",
+    "web:build": "npm --prefix web run build",
+    "web:lint": "npm --prefix web run lint",
+    "web:typecheck": "npm --prefix web run typecheck"
   },
   "author": "urukaisk-maker",
   "license": "MIT",

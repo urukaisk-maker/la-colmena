@@ -1,20 +1,22 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import type { Metadata, Viewport } from 'next';
+import './globals.css';
 
 export const metadata: Metadata = {
-  title: "🐝 La Colmena",
-  description: "Herramientas open-source para vibe coding, filtrables por categoría, score y estrellas.",
+  title: '🐝 La Colmena — Hub open-source de vibe coding',
+  description:
+    'Explora 117 herramientas open-source para vibe coding filtrables por categoría, puntuación, estrellas y licencia.',
+  openGraph: {
+    title: '🐝 La Colmena',
+    description:
+      'Catálogo visual y CLI de herramientas open-source para vibe coding.',
+    type: 'website',
+    locale: 'es_ES',
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: '#0a0a0a',
+  colorScheme: 'dark',
 };
 
 export default function RootLayout({
@@ -24,11 +26,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

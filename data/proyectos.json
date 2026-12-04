@@ -7,7 +7,9 @@
     "score": 94,
     "estrellas": 285000,
     "licencia": "MIT",
-    "url": "https://github.com/anthropics/skills"
+    "url": "https://github.com/mattpocock/skills",
+    "lenguaje": "Shell",
+    "web": "https://skills.sh/mattpocock/skills"
   },
   {
     "id": "ecc",
@@ -16,7 +18,10 @@
     "categoria": "skills",
     "score": 93,
     "estrellas": 277000,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/affaan-m/ecc",
+    "lenguaje": "JavaScript",
+    "web": "https://ecc.tools"
   },
   {
     "id": "superpowers",
@@ -25,7 +30,10 @@
     "categoria": "skills",
     "score": 89,
     "estrellas": 297000,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/obra/superpowers",
+    "lenguaje": "Shell",
+    "web": "https://primeradiant.com/superpowers/"
   },
   {
     "id": "ponytail",
@@ -34,7 +42,10 @@
     "categoria": "skills",
     "score": 89,
     "estrellas": 161000,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/dietrichgebert/ponytail",
+    "lenguaje": "JavaScript",
+    "web": "https://ponytail.dev/stories"
   },
   {
     "id": "caveman",
@@ -43,7 +54,10 @@
     "categoria": "skills",
     "score": 89,
     "estrellas": 111000,
-    "licencia": "Apache-2.0"
+    "licencia": "Apache-2.0",
+    "url": "https://github.com/juliusbrussee/caveman",
+    "lenguaje": "Go",
+    "web": "https://caveman.so/demo"
   },
   {
     "id": "ui-ux-pro-max-skill",
@@ -52,7 +66,10 @@
     "categoria": "skills",
     "score": 88,
     "estrellas": 135000,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "lenguaje": "Python",
+    "web": "https://uupm.cc"
   },
   {
     "id": "spec-kit",
@@ -61,7 +78,9 @@
     "categoria": "skills",
     "score": 87,
     "estrellas": 141000,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/github/spec-kit",
+    "lenguaje": "Python"
   },
   {
     "id": "agent-skills",
@@ -70,7 +89,9 @@
     "categoria": "skills",
     "score": 86,
     "estrellas": 105000,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/addyosmani/agent-skills",
+    "lenguaje": "JavaScript"
   },
   {
     "id": "impeccable",
@@ -79,7 +100,10 @@
     "categoria": "skills",
     "score": 85,
     "estrellas": 80000,
-    "licencia": "Apache-2.0"
+    "licencia": "Apache-2.0",
+    "url": "https://github.com/pbakaus/impeccable",
+    "lenguaje": "Rust",
+    "web": "https://impeccable.style/cases/neo-mirai"
   },
   {
     "id": "claude-mem",
@@ -88,7 +112,10 @@
     "categoria": "skills",
     "score": 84,
     "estrellas": 100000,
-    "licencia": "Apache-2.0"
+    "licencia": "Apache-2.0",
+    "url": "https://github.com/thedotmack/claude-mem",
+    "lenguaje": "TypeScript",
+    "web": "https://cmem.ai"
   },
   {
     "id": "opencode",
@@ -98,7 +125,9 @@
     "score": 77,
     "estrellas": 213000,
     "licencia": "MIT",
-    "url": "https://github.com/sst/opencode"
+    "url": "https://github.com/anomalyco/opencode",
+    "lenguaje": "TypeScript",
+    "web": "https://opencode.ai"
   },
   {
     "id": "orca",
@@ -107,7 +136,10 @@
     "categoria": "coding-agents",
     "score": 75,
     "estrellas": 89000,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/stablyai/orca",
+    "lenguaje": "TypeScript",
+    "web": "https://onorca.dev"
   },
   {
     "id": "archon",
@@ -116,7 +148,10 @@
     "categoria": "coding-agents",
     "score": 73,
     "estrellas": 24000,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/coleam00/archon",
+    "lenguaje": "TypeScript",
+    "web": "https://archon.diy"
   },
   {
     "id": "codex",
@@ -126,7 +161,9 @@
     "score": 71,
     "estrellas": 129000,
     "licencia": "Apache-2.0",
-    "url": "https://github.com/openai/codex"
+    "url": "https://github.com/openai/codex",
+    "lenguaje": "Rust",
+    "web": "https://chatgpt.com/codex"
   },
   {
     "id": "oh-my-openagent",
@@ -135,7 +172,10 @@
     "categoria": "coding-agents",
     "score": 70,
     "estrellas": 70000,
-    "licencia": "custom"
+    "licencia": "custom",
+    "url": "https://github.com/code-yeongyu/oh-my-openagent",
+    "lenguaje": "TypeScript",
+    "web": "https://omo.dev"
   },
   {
     "id": "deepseek-reasoner",
@@ -144,7 +184,8 @@
     "categoria": "coding-agents",
     "score": 70,
     "estrellas": 36000,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "lenguaje": "Go"
   },
   {
     "id": "gemini-cli",
@@ -154,7 +195,9 @@
     "score": 68,
     "estrellas": 107000,
     "licencia": "Apache-2.0",
-    "url": "https://github.com/google-gemini/gemini-cli"
+    "url": "https://github.com/google-gemini/gemini-cli",
+    "lenguaje": "TypeScript",
+    "web": "https://geminicli.com/docs/"
   },
   {
     "id": "openhands",
@@ -164,7 +207,8 @@
     "score": 68,
     "estrellas": 91000,
     "licencia": "MIT",
-    "url": "https://github.com/All-Hands-AI/OpenHands"
+    "url": "https://github.com/openhands/openhands",
+    "lenguaje": "TypeScript"
   },
   {
     "id": "openchamber",
@@ -173,7 +217,9 @@
     "categoria": "coding-agents",
     "score": 68,
     "estrellas": 11000,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/openchamber/openchamber",
+    "lenguaje": "TypeScript"
   },
   {
     "id": "open-swe",
@@ -182,7 +228,9 @@
     "categoria": "coding-agents",
     "score": 68,
     "estrellas": 11000,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/langchain-ai/open-swe",
+    "lenguaje": "Python"
   },
   {
     "id": "codegraph",
@@ -191,7 +239,10 @@
     "categoria": "mcp",
     "score": 80,
     "estrellas": 74000,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/colbymchenry/codegraph",
+    "lenguaje": "TypeScript",
+    "web": "https://colbymchenry.github.io/codegraph/"
   },
   {
     "id": "chrome-devtools-mcp",
@@ -200,7 +251,9 @@
     "categoria": "mcp",
     "score": 64,
     "estrellas": 53000,
-    "licencia": "Apache-2.0"
+    "licencia": "Apache-2.0",
+    "url": "https://github.com/chromedevtools/chrome-devtools-mcp",
+    "lenguaje": "TypeScript"
   },
   {
     "id": "codebase-memory-mcp",
@@ -209,7 +262,9 @@
     "categoria": "mcp",
     "score": 62,
     "estrellas": 46000,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/deusdata/codebase-memory-mcp",
+    "lenguaje": "C"
   },
   {
     "id": "context7",
@@ -218,7 +273,10 @@
     "categoria": "mcp",
     "score": 57,
     "estrellas": 63000,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/upstash/context7",
+    "lenguaje": "TypeScript",
+    "web": "https://context7.com"
   },
   {
     "id": "github-mcp-server",
@@ -228,7 +286,8 @@
     "score": 54,
     "estrellas": 34000,
     "licencia": "MIT",
-    "url": "https://github.com/github/github-mcp-server"
+    "url": "https://github.com/github/github-mcp-server",
+    "lenguaje": "Go"
   },
   {
     "id": "cli-anything",
@@ -237,7 +296,10 @@
     "categoria": "mcp",
     "score": 43,
     "estrellas": 52000,
-    "licencia": "Apache-2.0"
+    "licencia": "Apache-2.0",
+    "url": "https://github.com/hkuds/cli-anything",
+    "lenguaje": "Python",
+    "web": "https://hkuds.github.io/CLI-Anything/"
   },
   {
     "id": "mcp-typescript-template",
@@ -246,7 +308,9 @@
     "categoria": "mcp-chat",
     "score": 60,
     "estrellas": 58,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/nickytonline/mcp-typescript-template",
+    "lenguaje": "TypeScript"
   },
   {
     "id": "template-mcp-server",
@@ -255,7 +319,9 @@
     "categoria": "mcp-chat",
     "score": 47,
     "estrellas": 66,
-    "licencia": "Apache-2.0"
+    "licencia": "Apache-2.0",
+    "url": "https://github.com/redhat-data-and-ai/template-mcp-server",
+    "lenguaje": "Python"
   },
   {
     "id": "mcp-for-next.js",
@@ -264,7 +330,10 @@
     "categoria": "mcp-chat",
     "score": 41,
     "estrellas": 373,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/vercel-labs/mcp-for-next.js",
+    "lenguaje": "JavaScript",
+    "web": "https://vercel.com/templates/next.js/model-context-protocol-mcp-with-next-js"
   },
   {
     "id": "openai-apps-sdk-examples",
@@ -273,7 +342,9 @@
     "categoria": "mcp-chat",
     "score": 32,
     "estrellas": 2400,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/openai/openai-apps-sdk-examples",
+    "lenguaje": "TypeScript"
   },
   {
     "id": "mcp-forge",
@@ -282,7 +353,9 @@
     "categoria": "mcp-chat",
     "score": 24,
     "estrellas": 98,
-    "licencia": "Apache-2.0"
+    "licencia": "Apache-2.0",
+    "url": "https://github.com/achetronic/mcp-forge",
+    "lenguaje": "Go"
   },
   {
     "id": "langchain-nextjs-template",
@@ -291,7 +364,10 @@
     "categoria": "chat",
     "score": 63,
     "estrellas": 2500,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/langchain-ai/langchain-nextjs-template",
+    "lenguaje": "TypeScript",
+    "web": "https://langchain-nextjs-template.vercel.app/"
   },
   {
     "id": "chatbot",
@@ -300,7 +376,10 @@
     "categoria": "chat",
     "score": 54,
     "estrellas": 21000,
-    "licencia": "Apache-2.0"
+    "licencia": "Apache-2.0",
+    "url": "https://github.com/vercel/chatbot",
+    "lenguaje": "TypeScript",
+    "web": "https://chatbot.ai-sdk.dev/demo"
   },
   {
     "id": "chat",
@@ -309,7 +388,10 @@
     "categoria": "chat",
     "score": 52,
     "estrellas": 376,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/nuxt-ui-templates/chat",
+    "lenguaje": "Vue",
+    "web": "https://chat-template.nuxt.dev/"
   },
   {
     "id": "gemini-chatbot",
@@ -318,7 +400,10 @@
     "categoria": "chat",
     "score": 50,
     "estrellas": 1400,
-    "licencia": "Apache-2.0"
+    "licencia": "Apache-2.0",
+    "url": "https://github.com/vercel-labs/gemini-chatbot",
+    "lenguaje": "TypeScript",
+    "web": "https://gemini.vercel.ai"
   },
   {
     "id": "claude-quickstarts",
@@ -327,7 +412,9 @@
     "categoria": "chat",
     "score": 48,
     "estrellas": 18000,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/anthropics/claude-quickstarts",
+    "lenguaje": "Python"
   },
   {
     "id": "twitterbio",
@@ -336,7 +423,10 @@
     "categoria": "chat",
     "score": 45,
     "estrellas": 1800,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/nutlope/twitterbio",
+    "lenguaje": "TypeScript",
+    "web": "https://www.twitterbio.io/"
   },
   {
     "id": "ai-chat",
@@ -345,7 +435,9 @@
     "categoria": "chat",
     "score": 36,
     "estrellas": 384,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/pushpak1300/ai-chat",
+    "lenguaje": "PHP"
   },
   {
     "id": "zola",
@@ -354,7 +446,10 @@
     "categoria": "chat",
     "score": 33,
     "estrellas": 1500,
-    "licencia": "Apache-2.0"
+    "licencia": "Apache-2.0",
+    "url": "https://github.com/ibelick/zola",
+    "lenguaje": "TypeScript",
+    "web": "https://zola.chat"
   },
   {
     "id": "openai-chatkit-advanced-samples",
@@ -363,7 +458,8 @@
     "categoria": "chat",
     "score": 31,
     "estrellas": 660,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/openai/openai-chatkit-advanced-samples"
   },
   {
     "id": "openai-chatkit-starter-app",
@@ -372,7 +468,9 @@
     "categoria": "chat",
     "score": 23,
     "estrellas": 883,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/openai/openai-chatkit-starter-app",
+    "lenguaje": "Python"
   },
   {
     "id": "azure-search-openai-demo",
@@ -382,7 +480,8 @@
     "score": 56,
     "estrellas": 7800,
     "licencia": "MIT",
-    "url": "https://github.com/Azure-Samples/azure-search-openai-demo"
+    "url": "https://github.com/azure-samples/azure-search-openai-demo",
+    "lenguaje": "Python"
   },
   {
     "id": "rag-postgres-openai-python",
@@ -391,7 +490,9 @@
     "categoria": "rag",
     "score": 51,
     "estrellas": 505,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/azure-samples/rag-postgres-openai-python",
+    "lenguaje": "Python"
   },
   {
     "id": "llm-app",
@@ -400,7 +501,10 @@
     "categoria": "rag",
     "score": 48,
     "estrellas": 59000,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/pathwaycom/serviette",
+    "lenguaje": "Python",
+    "web": "https://pathway.com"
   },
   {
     "id": "chat-langchain",
@@ -409,7 +513,9 @@
     "categoria": "rag",
     "score": 45,
     "estrellas": 6500,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/langchain-ai/chat-langchain",
+    "lenguaje": "Python"
   },
   {
     "id": "chat-with-your-data-solution-accelerator",
@@ -418,7 +524,9 @@
     "categoria": "rag",
     "score": 44,
     "estrellas": 1200,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/azure-samples/chat-with-your-data-solution-accelerator",
+    "lenguaje": "Python"
   },
   {
     "id": "llm-answer-engine",
@@ -427,7 +535,9 @@
     "categoria": "rag",
     "score": 41,
     "estrellas": 5000,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/developersdigest/llm-answer-engine",
+    "lenguaje": "TypeScript"
   },
   {
     "id": "azure-search-openai-javascript",
@@ -436,7 +546,9 @@
     "categoria": "rag",
     "score": 41,
     "estrellas": 322,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/azure-samples/azure-search-openai-javascript",
+    "lenguaje": "TypeScript"
   },
   {
     "id": "nextjs-openai-doc-search",
@@ -445,7 +557,9 @@
     "categoria": "rag",
     "score": 40,
     "estrellas": 1700,
-    "licencia": "Apache-2.0"
+    "licencia": "Apache-2.0",
+    "url": "https://github.com/supabase-community/nextjs-openai-doc-search",
+    "lenguaje": "TypeScript"
   },
   {
     "id": "supabase-auth-ssr",
@@ -454,7 +568,10 @@
     "categoria": "rag",
     "score": 39,
     "estrellas": 397,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/electriccodeguy/supabaseauthwithssr",
+    "lenguaje": "TypeScript",
+    "web": "https://www.supa-chat.dev"
   },
   {
     "id": "natural-language-postgres",
@@ -463,7 +580,10 @@
     "categoria": "rag",
     "score": 32,
     "estrellas": 326,
-    "licencia": "Apache-2.0"
+    "licencia": "Apache-2.0",
+    "url": "https://github.com/vercel-labs/natural-language-postgres",
+    "lenguaje": "TypeScript",
+    "web": "https://natural-language-postgres.vercel.app"
   },
   {
     "id": "eve-software-factory-template",
@@ -472,7 +592,10 @@
     "categoria": "agents",
     "score": 65,
     "estrellas": 1200,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/vercel-labs/eve-software-factory-template",
+    "lenguaje": "TypeScript",
+    "web": "https://ask-foreman.dev"
   },
   {
     "id": "marketing-team-eve-template",
@@ -481,7 +604,10 @@
     "categoria": "agents",
     "score": 59,
     "estrellas": 450,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/vercel-labs/marketing-team-eve-template",
+    "lenguaje": "TypeScript",
+    "web": "https://eve.dev"
   },
   {
     "id": "personal-agent-template",
@@ -490,7 +616,9 @@
     "categoria": "agents",
     "score": 57,
     "estrellas": 476,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/vercel-labs/personal-agent-template",
+    "lenguaje": "TypeScript"
   },
   {
     "id": "adk-recipes",
@@ -499,7 +627,9 @@
     "categoria": "agents",
     "score": 53,
     "estrellas": 10000,
-    "licencia": "Apache-2.0"
+    "licencia": "Apache-2.0",
+    "url": "https://github.com/google/adk-recipes",
+    "lenguaje": "Python"
   },
   {
     "id": "ai-town",
@@ -508,7 +638,10 @@
     "categoria": "agents",
     "score": 52,
     "estrellas": 11000,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/a16z-infra/ai-town",
+    "lenguaje": "TypeScript",
+    "web": "https://www.convex.dev/ai-town"
   },
   {
     "id": "knowledge-agent-template",
@@ -517,7 +650,9 @@
     "categoria": "agents",
     "score": 48,
     "estrellas": 1100,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/vercel-labs/knowledge-agent-template",
+    "lenguaje": "TypeScript"
   },
   {
     "id": "open-tag",
@@ -526,7 +661,9 @@
     "categoria": "agents",
     "score": 47,
     "estrellas": 1300,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/CopilotKit/OpenTag",
+    "lenguaje": "Python"
   },
   {
     "id": "react-agent",
@@ -535,7 +672,9 @@
     "categoria": "agents",
     "score": 47,
     "estrellas": 852,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/langchain-ai/react-agent",
+    "lenguaje": "Python"
   },
   {
     "id": "azure-ai-travel-agents",
@@ -544,7 +683,9 @@
     "categoria": "agents",
     "score": 45,
     "estrellas": 483,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/azure-samples/azure-ai-travel-agents",
+    "lenguaje": "TypeScript"
   },
   {
     "id": "openai-cua-sample-app",
@@ -553,7 +694,9 @@
     "categoria": "agents",
     "score": 44,
     "estrellas": 1900,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/openai/openai-cua-sample-app",
+    "lenguaje": "TypeScript"
   },
   {
     "id": "agent-chat-ui",
@@ -562,7 +705,10 @@
     "categoria": "agent-ui",
     "score": 45,
     "estrellas": 3200,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/langchain-ai/agent-chat-ui",
+    "lenguaje": "TypeScript",
+    "web": "https://agentchat.vercel.app"
   },
   {
     "id": "open-generative-ui",
@@ -571,7 +717,10 @@
     "categoria": "agent-ui",
     "score": 45,
     "estrellas": 2500,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/copilotkit/openintelligentui",
+    "lenguaje": "TypeScript",
+    "web": "https://copilotkit.ai"
   },
   {
     "id": "agent-ui",
@@ -580,7 +729,9 @@
     "categoria": "agent-ui",
     "score": 40,
     "estrellas": 1900,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/agno-agi/agent-ui",
+    "lenguaje": "TypeScript"
   },
   {
     "id": "stockbot-on-groq",
@@ -589,7 +740,10 @@
     "categoria": "agent-ui",
     "score": 24,
     "estrellas": 1500,
-    "licencia": "Apache-2.0"
+    "licencia": "Apache-2.0",
+    "url": "https://github.com/bklieger-groq/stockbot-on-groq",
+    "lenguaje": "TypeScript",
+    "web": "https://groq-stockbot.vercel.app/"
   },
   {
     "id": "assistant-ui-stockbroker",
@@ -598,7 +752,9 @@
     "categoria": "agent-ui",
     "score": 13,
     "estrellas": 281,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/assistant-ui/assistant-ui-stockbroker",
+    "lenguaje": "TypeScript"
   },
   {
     "id": "openai-structured-outputs-samples",
@@ -607,7 +763,9 @@
     "categoria": "agent-ui",
     "score": 11,
     "estrellas": 685,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/openai/openai-structured-outputs-samples",
+    "lenguaje": "TypeScript"
   },
   {
     "id": "agent-starter-react",
@@ -616,7 +774,9 @@
     "categoria": "voice",
     "score": 51,
     "estrellas": 949,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/livekit-examples/agent-starter-react",
+    "lenguaje": "TypeScript"
   },
   {
     "id": "agent-starter-python",
@@ -625,7 +785,10 @@
     "categoria": "voice",
     "score": 50,
     "estrellas": 264,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/livekit-examples/agent-starter-python",
+    "lenguaje": "Python",
+    "web": "https://livekit.io/"
   },
   {
     "id": "agent-starter-node",
@@ -634,7 +797,10 @@
     "categoria": "voice",
     "score": 50,
     "estrellas": 114,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/livekit-examples/agent-starter-node",
+    "lenguaje": "TypeScript",
+    "web": "https://livekit.io/"
   },
   {
     "id": "voice-ui-kit",
@@ -643,7 +809,9 @@
     "categoria": "voice",
     "score": 45,
     "estrellas": 419,
-    "licencia": "BSD-2-Clause"
+    "licencia": "BSD-2-Clause",
+    "url": "https://github.com/pipecat-ai/voice-ui-kit",
+    "lenguaje": "TypeScript"
   },
   {
     "id": "pipecat-examples",
@@ -652,7 +820,9 @@
     "categoria": "voice",
     "score": 41,
     "estrellas": 395,
-    "licencia": "BSD-2-Clause"
+    "licencia": "BSD-2-Clause",
+    "url": "https://github.com/pipecat-ai/pipecat-examples",
+    "lenguaje": "Python"
   },
   {
     "id": "agent-starter-android",
@@ -661,7 +831,9 @@
     "categoria": "voice",
     "score": 41,
     "estrellas": 104,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/livekit-examples/agent-starter-android",
+    "lenguaje": "Kotlin"
   },
   {
     "id": "agent-starter-swift",
@@ -670,7 +842,9 @@
     "categoria": "voice",
     "score": 40,
     "estrellas": 97,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/livekit-examples/agent-starter-swift",
+    "lenguaje": "Swift"
   },
   {
     "id": "agent-starter-flutter",
@@ -679,7 +853,9 @@
     "categoria": "voice",
     "score": 40,
     "estrellas": 93,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/livekit-examples/agent-starter-flutter",
+    "lenguaje": "Dart"
   },
   {
     "id": "agent-starter-react-native",
@@ -688,7 +864,9 @@
     "categoria": "voice",
     "score": 36,
     "estrellas": 84,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/livekit-examples/agent-starter-react-native",
+    "lenguaje": "TypeScript"
   },
   {
     "id": "agent-starter-embed",
@@ -697,7 +875,9 @@
     "categoria": "voice",
     "score": 35,
     "estrellas": 85,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/livekit-examples/agent-starter-embed",
+    "lenguaje": "TypeScript"
   },
   {
     "id": "ant-design-pro",
@@ -706,7 +886,10 @@
     "categoria": "saas",
     "score": 68,
     "estrellas": 39000,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/ant-design/ant-design-pro",
+    "lenguaje": "TypeScript",
+    "web": "https://preview.pro.ant.design"
   },
   {
     "id": "velobase-harness",
@@ -715,7 +898,9 @@
     "categoria": "saas",
     "score": 56,
     "estrellas": 609,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/velobase/velobase-harness",
+    "lenguaje": "TypeScript"
   },
   {
     "id": "hackathon-starter",
@@ -725,7 +910,9 @@
     "score": 52,
     "estrellas": 35000,
     "licencia": "MIT",
-    "url": "https://github.com/sahat/hackathon-starter"
+    "url": "https://github.com/sahat/hackathon-starter",
+    "lenguaje": "JavaScript",
+    "web": "https://hackathon-starter-1.ydftech.com"
   },
   {
     "id": "open-saas",
@@ -735,7 +922,9 @@
     "score": 47,
     "estrellas": 16000,
     "licencia": "MIT",
-    "url": "https://github.com/wasp-lang/open-saas"
+    "url": "https://github.com/wasp-lang/open-saas",
+    "lenguaje": "MDX",
+    "web": "https://opensaas.sh"
   },
   {
     "id": "ai-fullstack-saas-boilerplate",
@@ -744,7 +933,10 @@
     "categoria": "saas",
     "score": 36,
     "estrellas": 1400,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/alan345/ai-fullstack-saas-boilerplate",
+    "lenguaje": "TypeScript",
+    "web": "https://fsb-client.onrender.com"
   },
   {
     "id": "next-ai-starter",
@@ -753,7 +945,9 @@
     "categoria": "saas",
     "score": 28,
     "estrellas": 511,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/kleneway/next-ai-starter",
+    "lenguaje": "TypeScript"
   },
   {
     "id": "lastsaas",
@@ -762,7 +956,10 @@
     "categoria": "saas",
     "score": 19,
     "estrellas": 173,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/metavert-io/lastsaas",
+    "lenguaje": "Go",
+    "web": "https://metavert.io/lastsaas"
   },
   {
     "id": "ai-website-cloner-template",
@@ -771,7 +968,10 @@
     "categoria": "app-builder",
     "score": 77,
     "estrellas": 36000,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/jcodesmore/ai-website-cloner-template",
+    "lenguaje": "TypeScript",
+    "web": "https://youtu.be/O669pVZ_qr0"
   },
   {
     "id": "jeecgboot",
@@ -780,7 +980,10 @@
     "categoria": "app-builder",
     "score": 63,
     "estrellas": 48000,
-    "licencia": "Apache-2.0"
+    "licencia": "Apache-2.0",
+    "url": "https://github.com/jeecgboot/jeecgboot",
+    "lenguaje": "Java",
+    "web": "https://boot3.jeecg.com"
   },
   {
     "id": "llamacoder",
@@ -790,7 +993,9 @@
     "score": 48,
     "estrellas": 7100,
     "licencia": "MIT",
-    "url": "https://github.com/Nutlope/llamacoder"
+    "url": "https://github.com/nutlope/llamacoder",
+    "lenguaje": "TypeScript",
+    "web": "https://www.llamacoder.io"
   },
   {
     "id": "open-agents",
@@ -799,7 +1004,10 @@
     "categoria": "app-builder",
     "score": 45,
     "estrellas": 5800,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/vercel-labs/open-agents",
+    "lenguaje": "TypeScript",
+    "web": "https://open-agents.dev/"
   },
   {
     "id": "vibesdk",
@@ -808,7 +1016,10 @@
     "categoria": "app-builder",
     "score": 44,
     "estrellas": 5400,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/cloudflare/vibesdk",
+    "lenguaje": "TypeScript",
+    "web": "https://build.cloudflare.dev"
   },
   {
     "id": "fragments",
@@ -817,7 +1028,10 @@
     "categoria": "app-builder",
     "score": 41,
     "estrellas": 6400,
-    "licencia": "Apache-2.0"
+    "licencia": "Apache-2.0",
+    "url": "https://github.com/e2b-dev/fragments",
+    "lenguaje": "TypeScript",
+    "web": "https://fragments.e2b.dev"
   },
   {
     "id": "coding-agent-template",
@@ -826,7 +1040,9 @@
     "categoria": "app-builder",
     "score": 38,
     "estrellas": 1800,
-    "licencia": "Apache-2.0"
+    "licencia": "Apache-2.0",
+    "url": "https://github.com/vercel-labs/coding-agent-template",
+    "lenguaje": "TypeScript"
   },
   {
     "id": "plate-playground-template",
@@ -835,7 +1051,9 @@
     "categoria": "editors",
     "score": 54,
     "estrellas": 241,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/udecode/plate-playground-template",
+    "lenguaje": "TypeScript"
   },
   {
     "id": "editor",
@@ -844,7 +1062,10 @@
     "categoria": "editors",
     "score": 50,
     "estrellas": 171,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/nuxt-ui-templates/editor",
+    "lenguaje": "TypeScript",
+    "web": "https://editor-template.nuxt.dev/"
   },
   {
     "id": "workflow-builder-template",
@@ -853,7 +1074,9 @@
     "categoria": "editors",
     "score": 36,
     "estrellas": 1200,
-    "licencia": "Apache-2.0"
+    "licencia": "Apache-2.0",
+    "url": "https://github.com/vercel-labs/workflow-builder-template",
+    "lenguaje": "TypeScript"
   },
   {
     "id": "tersa",
@@ -862,7 +1085,9 @@
     "categoria": "editors",
     "score": 25,
     "estrellas": 1000,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/vercel-labs/tersa",
+    "lenguaje": "TypeScript"
   },
   {
     "id": "agent-landing-zone",
@@ -871,7 +1096,9 @@
     "categoria": "cloud",
     "score": 64,
     "estrellas": 1200,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/azure/agent-landing-zone",
+    "lenguaje": "Python"
   },
   {
     "id": "fullstack-solution-template-for-agentcore",
@@ -880,7 +1107,9 @@
     "categoria": "cloud",
     "score": 44,
     "estrellas": 597,
-    "licencia": "Apache-2.0"
+    "licencia": "Apache-2.0",
+    "url": "https://github.com/awslabs/fullstack-solution-template-for-agentcore",
+    "lenguaje": "Python"
   },
   {
     "id": "azurechat",
@@ -889,7 +1118,9 @@
     "categoria": "cloud",
     "score": 42,
     "estrellas": 1400,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/microsoft/azurechat",
+    "lenguaje": "TypeScript"
   },
   {
     "id": "openai-chat-app-quickstart",
@@ -898,7 +1129,9 @@
     "categoria": "cloud",
     "score": 40,
     "estrellas": 254,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/azure-samples/openai-chat-app-quickstart",
+    "lenguaje": "Bicep"
   },
   {
     "id": "get-started-with-ai-agents",
@@ -907,7 +1140,9 @@
     "categoria": "cloud",
     "score": 33,
     "estrellas": 374,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/azure-samples/get-started-with-ai-agents",
+    "lenguaje": "Bicep"
   },
   {
     "id": "serverless-rag-demo",
@@ -916,7 +1151,9 @@
     "categoria": "cloud",
     "score": 33,
     "estrellas": 223,
-    "licencia": "MIT-0"
+    "licencia": "MIT-0",
+    "url": "https://github.com/aws-samples/serverless-rag-demo",
+    "lenguaje": "Python"
   },
   {
     "id": "openai-chat-vision-quickstart",
@@ -925,7 +1162,9 @@
     "categoria": "cloud",
     "score": 29,
     "estrellas": 224,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/azure-samples/openai-chat-vision-quickstart",
+    "lenguaje": "Jupyter Notebook"
   },
   {
     "id": "agent-service-toolkit",
@@ -934,7 +1173,10 @@
     "categoria": "ai-api",
     "score": 70,
     "estrellas": 4500,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/joshuac215/agent-service-toolkit",
+    "lenguaje": "Python",
+    "web": "https://agent-service-toolkit.streamlit.app/"
   },
   {
     "id": "fastapi-langgraph-agent-template",
@@ -943,7 +1185,9 @@
     "categoria": "ai-api",
     "score": 55,
     "estrellas": 2700,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/wassim249/fastapi-langgraph-agent-production-ready-template",
+    "lenguaje": "Python"
   },
   {
     "id": "full-stack-ai-agent-template",
@@ -952,7 +1196,9 @@
     "categoria": "ai-api",
     "score": 55,
     "estrellas": 1900,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/vstorm-co/full-stack-ai-agent-template",
+    "lenguaje": "Python"
   },
   {
     "id": "generative-ai-project-template",
@@ -961,7 +1207,9 @@
     "categoria": "ai-api",
     "score": 51,
     "estrellas": 118,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/aminedjeghri/generative-ai-project-template",
+    "lenguaje": "Python"
   },
   {
     "id": "nodejs-api-boilerplate",
@@ -970,7 +1218,9 @@
     "categoria": "ai-api",
     "score": 31,
     "estrellas": 164,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/vyancharuk/nodejs-api-boilerplate",
+    "lenguaje": "TypeScript"
   },
   {
     "id": "genai-api",
@@ -979,7 +1229,9 @@
     "categoria": "ai-api",
     "score": 28,
     "estrellas": 111,
-    "licencia": "Apache-2.0"
+    "licencia": "Apache-2.0",
+    "url": "https://github.com/louisbrulenaudet/genai-api",
+    "lenguaje": "TypeScript"
   },
   {
     "id": "react-native-ai",
@@ -988,7 +1240,9 @@
     "categoria": "mobile",
     "score": 51,
     "estrellas": 1300,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/dabit3/react-native-ai",
+    "lenguaje": "TypeScript"
   },
   {
     "id": "extro",
@@ -997,7 +1251,9 @@
     "categoria": "mobile",
     "score": 37,
     "estrellas": 413,
-    "licencia": "MIT"
+    "licencia": "MIT",
+    "url": "https://github.com/turbostarter/extro",
+    "lenguaje": "TypeScript"
   },
   {
     "id": "open-code-review",
@@ -1006,7 +1262,10 @@
     "categoria": "code-review",
     "score": 73,
     "estrellas": 46000,
-    "licencia": "Apache-2.0"
+    "licencia": "Apache-2.0",
+    "url": "https://github.com/alibaba/open-code-review",
+    "lenguaje": "Go",
+    "web": "https://open-codereview.ai"
   },
   {
     "id": "screenshot-to-code",
@@ -1016,7 +1275,9 @@
     "score": 65,
     "estrellas": 80000,
     "licencia": "MIT",
-    "url": "https://github.com/abi/screenshot-to-code"
+    "url": "https://github.com/abi/screenshot-to-code",
+    "lenguaje": "Python",
+    "web": "https://screenshottocode.com"
   },
   {
     "id": "onlook",
@@ -1026,7 +1287,9 @@
     "score": 47,
     "estrellas": 27000,
     "licencia": "Apache-2.0",
-    "url": "https://github.com/onlook-dev/onlook"
+    "url": "https://github.com/onlook-dev/onlook",
+    "lenguaje": "TypeScript",
+    "web": "https://onlook.com"
   },
   {
     "id": "supabase",
@@ -1036,7 +1299,9 @@
     "score": 73,
     "estrellas": 111000,
     "licencia": "Apache-2.0",
-    "url": "https://github.com/supabase/supabase"
+    "url": "https://github.com/supabase/supabase",
+    "lenguaje": "TypeScript",
+    "web": "https://supabase.com"
   },
   {
     "id": "graphql-engine",
@@ -1046,7 +1311,9 @@
     "score": 55,
     "estrellas": 32000,
     "licencia": "Apache-2.0",
-    "url": "https://github.com/hasura/graphql-engine"
+    "url": "https://github.com/hasura/graphql-engine",
+    "lenguaje": "TypeScript",
+    "web": "https://hasura.io/"
   },
   {
     "id": "dokploy",
@@ -1056,7 +1323,9 @@
     "score": 85,
     "estrellas": 38000,
     "licencia": "custom",
-    "url": "https://github.com/Dokploy/dokploy"
+    "url": "https://github.com/dokploy/dokploy",
+    "lenguaje": "TypeScript",
+    "web": "https://app.dokploy.com"
   },
   {
     "id": "dokku",
@@ -1066,6 +1335,8 @@
     "score": 65,
     "estrellas": 32000,
     "licencia": "MIT",
-    "url": "https://github.com/dokku/dokku"
+    "url": "https://github.com/dokku/dokku",
+    "lenguaje": "Go",
+    "web": "https://dokku.com"
   }
 ]
