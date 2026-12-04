@@ -1,40 +1,68 @@
 #!/usr/bin/env node
 
 import { Command } from 'commander';
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { select, input, confirm } from '@inquirer/prompts';
+import { select, input, confirm, Separator } from '@inquirer/prompts';
+import {
+  CATEGORIAS,
+  buscarPorIdONombre,
+  calcularEstadisticas,
+  cargarProyectos,
+  cargarVersion,
+  filtrarProyectos,
+  formatStars,
+  obtenerCategorias,
+  parseTopOption,
+  resolverDestinoClone,
+} from './catalogo.js';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const proyectos = JSON.parse(
-  readFileSync(join(__dirname, '..', 'data', 'proyectos.json'), 'utf-8')
-);
+const proyectos = cargarProyectos();
 
-const CATEGORIAS = {
-  skills: '🧩 Skills',
-  'coding-agents': '🤖 Coding agents',
-  mcp: '🔌 MCP servers',
-  'mcp-chat': '💬 MCP chat apps',
-  chat: '💬 Chat apps',
-  rag: '📚 RAG',
-  agents: '🧩 Agentes',
-  'agent-ui': '🖥️ Agent UI',
-  voice: '🎙️ Voz',
-  saas: '💳 SaaS',
-  'app-builder': '🏗️ App builders',
-  editors: '✏️ Editores',
-  cloud: '☁️ Cloud',
-  'ai-api': '⚙️ AI API',
-  mobile: '📱 Móvil',
-  'code-review': '🧪 Code review',
-  'design-to-code': '🎨 Design to code',
-  backends: '🗄️ Backends',
-  deploy: '🚀 Deploy',
-};
+function imprimirFicha(p) {
+  console.log(`\n${'─'.repeat(64)}`);
+  console.log(`🐝 ${p.nombre}`);
+  console.log(`${'─'.repeat(64)}`);
+  console.log(`  ${p.descripcion}`);
+  console.log();
+  console.log(`  🆔 ID:          ${p.id}`);
+  console.log(`  📂 Categoría:   ${CATEGORIAS[p.categoria] || p.categoria} (${p.categoria})`);
+  console.log(`  🏅 Score:       ${p.score}/100`);
+  console.log(`  ⭐ Estrellas:   ${p.estrellas.toLocaleString('es-ES')} (${formatStars(p.estrellas)})`);
+  if (p.lenguaje) console.log(`  💻 Lenguaje:    ${p.lenguaje}`);
+  console.log(`  📜 Licencia:    ${p.licencia}`);
+  if (p.url) console.log(`  🔗 GitHub:      ${p.url}`);
+  if (p.web) console.log(`  🌐 Web / Demo:  ${p.web}`);
+  console.log(`${'─'.repeat(64)}\n`);
+}
 
-const estrellaTxt = (n) => n >= 1000 ? (n / 1000).toFixed(0) + 'k' : String(n);
+function clonarRepositorio(p, dirBase) {
+  if (!p.url) {
+    console.error(`🐝 "${p.nombre}" no tiene URL de repositorio en el catálogo.`);
+    console.error(
+      `   Búscalo en: https://github.com/search?q=${encodeURIComponent(p.nombre)}&type=repositories`
+    );
+    return false;
+  }
+
+  const { destino, existe } = resolverDestinoClone(dirBase, p.nombre);
+  if (existe) {
+    console.error(`❌ El directorio destino ya existe: ${destino}`);
+    return false;
+  }
+
+  console.log(`\n🐝 Clonando ${p.nombre} en ${destino}...\n`);
+  const r = spawnSync('git', ['clone', '--', p.url, destino], { stdio: 'inherit' });
+  if (r.error) {
+    console.error(`❌ No se pudo ejecutar git: ${r.error.message}`);
+    return false;
+  }
+  if (r.status === 0) {
+    console.log(`\n✅ Listo en ${destino}\n`);
+    return true;
+  }
+  console.error('\n❌ Error al clonar el repositorio.\n');
+  return false;
+}
 
 // ============ Modo interactivo ============
 
@@ -47,6 +75,7 @@ async function menuPrincipal() {
         { name: '🔍 Buscar por texto', value: 'buscar' },
         { name: '🏆 Top 10 por score', value: 'top' },
         { name: '🎲 Proyecto aleatorio', value: 'aleatorio' },
+        { name: '📊 Ver estadísticas del catálogo', value: 'stats' },
         { name: '❌ Salir', value: 'salir' },
       ],
     });
@@ -57,157 +86,189 @@ async function menuPrincipal() {
     }
 
     if (opcion === 'categorias') await explorarCategorias();
-    else if (opcion === 'buscar') await buscarProyecto();
+    else if (opcion === 'buscar') await buscarProyectoInteractivo();
     else if (opcion === 'top') await mostrarTop(10);
     else if (opcion === 'aleatorio') await proyectoAleatorio();
+    else if (opcion === 'stats') await mostrarEstadisticasInteractivo();
   }
 }
 
 async function explorarCategorias() {
-  const cats = {};
-  for (const p of proyectos) cats[p.categoria] = (cats[p.categoria] || 0) + 1;
+  const lista = obtenerCategorias(proyectos);
 
-  const lista = Object.entries(cats).sort((a, b) => b[1] - a[1]);
+  while (true) {
+    const cat = await select({
+      message: '📚 Elige una categoría',
+      choices: [
+        ...lista.map((c) => ({
+          name: `${c.etiqueta} (${c.total})`,
+          value: c.slug,
+        })),
+        new Separator(),
+        { name: '⬅️  Volver al menú', value: '__back__' },
+      ],
+      pageSize: 15,
+    });
 
-  const cat = await select({
-    message: '📚 Elige una categoría',
-    choices: [
-      { name: '⬅️  Volver al menú', value: '__back__' },
-      ...lista.map(([c, n]) => ({
-        name: `${CATEGORIAS[c] || c} (${n})`,
-        value: c,
-      })),
-    ],
-  });
+    if (cat === '__back__') return;
 
-  if (cat === '__back__') return;
+    const filtrados = filtrarProyectos(proyectos, { categoria: cat });
 
-  const filtrados = proyectos
-    .filter(p => p.categoria === cat)
-    .sort((a, b) => b.score - a.score);
+    while (true) {
+      const elegido = await select({
+        message: `📦 ${CATEGORIAS[cat] || cat} (${filtrados.length})`,
+        choices: [
+          ...filtrados.map((p) => ({
+            name: `[${String(p.score).padStart(2)}] ${p.nombre.padEnd(32)} ⭐ ${formatStars(p.estrellas).padEnd(5)} ${p.lenguaje || ''}`,
+            value: p.id,
+          })),
+          new Separator(),
+          { name: '⬅️  Volver a categorías', value: '__back__' },
+        ],
+        pageSize: 15,
+      });
 
-  const elegido = await select({
-    message: `📦 ${CATEGORIAS[cat] || cat} (${filtrados.length})`,
-    choices: [
-      { name: '⬅️  Volver', value: '__back__' },
-      ...filtrados.map(p => ({
-        name: `[${String(p.score).padStart(2)}] ${p.nombre.padEnd(35)} ⭐ ${estrellaTxt(p.estrellas)}`,
-        value: p.id,
-      })),
-    ],
-    pageSize: 15,
-  });
+      if (elegido === '__back__') break;
 
-  if (elegido === '__back__') return;
-
-  const p = proyectos.find(x => x.id === elegido);
-  if (p) await verProyecto(p);
+      const p = proyectos.find((x) => x.id === elegido);
+      if (p) await verProyecto(p);
+    }
+  }
 }
 
-async function buscarProyecto() {
+async function buscarProyectoInteractivo() {
   const texto = await input({
-    message: '🔍 Buscar (nombre, descripción o categoría)',
+    message: '🔍 Buscar (nombre, descripción, categoría, lenguaje o licencia)',
   });
 
   if (!texto.trim()) return;
 
-  const q = texto.toLowerCase();
-  const resultados = proyectos
-    .filter(p =>
-      p.nombre.toLowerCase().includes(q) ||
-      p.descripcion.toLowerCase().includes(q) ||
-      p.categoria.includes(q)
-    )
-    .sort((a, b) => b.score - a.score);
+  const resultados = filtrarProyectos(proyectos, { texto });
 
   if (!resultados.length) {
-    console.log(`\n🐝 Nada encontrado para "${texto}"\n`);
+    console.log(`\n🐝 Nada encontrado para "${texto}".\n`);
     return;
   }
 
-  const elegido = await select({
-    message: `🔍 ${resultados.length} resultados`,
-    choices: [
-      { name: '⬅️  Volver al menú', value: '__back__' },
-      ...resultados.slice(0, 30).map(p => ({
-        name: `[${String(p.score).padStart(2)}] ${p.nombre.padEnd(35)} ${p.descripcion.slice(0, 40)}`,
-        value: p.id,
-      })),
-    ],
-    pageSize: 15,
-  });
+  const maxVisible = 30;
+  const suffix =
+    resultados.length > maxVisible
+      ? ` (mostrando los ${maxVisible} mejores)`
+      : '';
 
-  if (elegido === '__back__') return;
-  const p = proyectos.find(x => x.id === elegido);
-  if (p) await verProyecto(p);
+  while (true) {
+    const elegido = await select({
+      message: `🔍 ${resultados.length} resultados${suffix}`,
+      choices: [
+        ...resultados.slice(0, maxVisible).map((p) => ({
+          name: `[${String(p.score).padStart(2)}] ${p.nombre.padEnd(32)} ${p.descripcion.slice(0, 42)}`,
+          value: p.id,
+        })),
+        new Separator(),
+        { name: '⬅️  Volver al menú', value: '__back__' },
+      ],
+      pageSize: 15,
+    });
+
+    if (elegido === '__back__') return;
+    const p = proyectos.find((x) => x.id === elegido);
+    if (p) await verProyecto(p);
+  }
 }
 
 async function mostrarTop(n = 10) {
-  const top = [...proyectos].sort((a, b) => b.score - a.score).slice(0, n);
+  const top = filtrarProyectos(proyectos, { top: n });
 
-  const elegido = await select({
-    message: `🏆 Top ${n} por score`,
-    choices: [
-      { name: '⬅️  Volver al menú', value: '__back__' },
-      ...top.map(p => ({
-        name: `[${String(p.score).padStart(2)}] ${p.nombre.padEnd(35)} ⭐ ${estrellaTxt(p.estrellas)}`,
-        value: p.id,
-      })),
-    ],
-  });
+  while (true) {
+    const elegido = await select({
+      message: `🏆 Top ${n} por score`,
+      choices: [
+        ...top.map((p) => ({
+          name: `[${String(p.score).padStart(2)}] ${p.nombre.padEnd(32)} ⭐ ${formatStars(p.estrellas).padEnd(5)} ${p.lenguaje || ''}`,
+          value: p.id,
+        })),
+        new Separator(),
+        { name: '⬅️  Volver al menú', value: '__back__' },
+      ],
+      pageSize: 15,
+    });
 
-  if (elegido === '__back__') return;
-  const p = proyectos.find(x => x.id === elegido);
-  if (p) await verProyecto(p);
+    if (elegido === '__back__') return;
+    const p = proyectos.find((x) => x.id === elegido);
+    if (p) await verProyecto(p);
+  }
 }
 
 async function proyectoAleatorio() {
   const p = proyectos[Math.floor(Math.random() * proyectos.length)];
-  console.log(`\n🎲 ¡Proyecto aleatorio!`);
+  console.log('\n🎲 ¡Proyecto aleatorio!');
   await verProyecto(p);
 }
 
-async function verProyecto(p) {
-  console.log(`\n${'─'.repeat(60)}`);
-  console.log(`🐝 ${p.nombre}`);
-  console.log(`${'─'.repeat(60)}`);
-  console.log(`  ${p.descripcion}`);
-  console.log();
-  console.log(`  📂 Categoría:   ${CATEGORIAS[p.categoria] || p.categoria}`);
-  console.log(`  🏅 Score:       ${p.score}/100`);
-  console.log(`  ⭐ Estrellas:   ${p.estrellas.toLocaleString()}`);
-  console.log(`  📜 Licencia:    ${p.licencia}`);
-  if (p.url) console.log(`  🔗 URL:         ${p.url}`);
-  console.log(`${'─'.repeat(60)}\n`);
+async function mostrarEstadisticasInteractivo() {
+  imprimirEstadisticas();
+  await select({
+    message: 'Pulsa Enter para volver',
+    choices: [{ name: '⬅️  Volver al menú', value: 'volver' }],
+  });
+}
 
+async function verProyecto(p) {
+  imprimirFicha(p);
+
+  const choices = [{ name: '⬅️  Volver', value: 'volver' }];
   if (p.url) {
-    const accion = await select({
-      message: '¿Qué quieres hacer?',
-      choices: [
-        { name: '📋 Solo volver al menú', value: 'volver' },
-        { name: '📥 Clonar este proyecto', value: 'clonar' },
-      ],
+    choices.push({ name: '📥 Clonar este proyecto', value: 'clonar' });
+  }
+
+  const accion = await select({
+    message: '¿Qué quieres hacer?',
+    choices,
+  });
+
+  if (accion === 'clonar') {
+    const dir = await input({
+      message: '📁 Directorio destino',
+      default: '.',
     });
 
-    if (accion === 'clonar') {
-      const dir = await input({
-        message: '📁 Directorio destino',
-        default: '.',
-      });
+    const { destino, existe } = resolverDestinoClone(dir, p.nombre);
+    if (existe) {
+      console.log(`\n❌ El directorio destino ya existe: ${destino}\n`);
+      return;
+    }
 
-      const ok = await confirm({
-        message: `¿Clonar ${p.nombre} en ${dir}/${p.nombre}?`,
-        default: true,
-      });
+    const ok = await confirm({
+      message: `¿Clonar ${p.nombre} en ${destino}?`,
+      default: true,
+    });
 
-      if (ok) {
-        console.log(`\n🐝 Clonando ${p.nombre}...\n`);
-        const r = spawnSync('git', ['clone', p.url, `${dir}/${p.nombre}`], { stdio: 'inherit' });
-        if (r.status === 0) console.log(`\n✅ Listo en ${dir}/${p.nombre}\n`);
-        else console.log('\n❌ Error al clonar.\n');
-      }
+    if (ok) {
+      clonarRepositorio(p, dir);
     }
   }
+}
+
+function imprimirEstadisticas() {
+  const stats = calcularEstadisticas(proyectos);
+  console.log('\n🐝 Estadísticas de La Colmena\n');
+  console.log(`  📦 Proyectos:          ${stats.totalProyectos}`);
+  console.log(`  📂 Categorías:         ${stats.totalCategorias}`);
+  console.log(
+    `  ⭐ Estrellas totales:  ${stats.totalEstrellas.toLocaleString('es-ES')} (${formatStars(stats.totalEstrellas)})`
+  );
+  console.log(`  🏅 Puntuación media:   ${stats.mediaScore}/100`);
+  console.log(`  🔗 Con repo GitHub:    ${stats.conUrl}/${stats.totalProyectos}`);
+  console.log(`  🌐 Con demo/web:       ${stats.conWeb}/${stats.totalProyectos}`);
+  console.log('\n  💻 Top lenguajes:');
+  for (const [lang, n] of stats.topLenguajes) {
+    console.log(`     ${lang.padEnd(20)} ${n}`);
+  }
+  console.log('\n  📜 Licencias:');
+  for (const [lic, n] of stats.licencias) {
+    console.log(`     ${lic.padEnd(20)} ${n}`);
+  }
+  console.log();
 }
 
 // ============ Comandos CLI ============
@@ -216,64 +277,125 @@ const program = new Command();
 program
   .name('colmena')
   .description('🐝 Explora las mejores herramientas open-source de vibe coding')
-  .version('0.1.0');
+  .version(cargarVersion());
 
 program
   .command('list')
-  .description('Lista todos los proyectos ordenados por score')
-  .option('-c, --categoria <cat>', 'Filtrar por categoría')
-  .option('-n, --top <n>', 'Mostrar solo los N primeros', parseInt)
+  .description('Lista proyectos con filtros y ordenación opcionales')
+  .option('-c, --categoria <cat>', 'Filtrar por categoría (slug)')
+  .option('-l, --lenguaje <lang>', 'Filtrar por lenguaje de programación')
+  .option('--licencia <lic>', 'Filtrar por licencia (MIT, Apache-2.0, ...)')
+  .option('-s, --sort <campo>', 'Ordenar por: score | estrellas | nombre', 'score')
+  .option('-n, --top <n>', 'Mostrar solo los N primeros')
+  .option('--json', 'Salida en formato JSON')
   .action((opts) => {
-    let lista = [...proyectos].sort((a, b) => b.score - a.score);
-    if (opts.categoria) lista = lista.filter(p => p.categoria === opts.categoria);
-    if (opts.top) lista = lista.slice(0, opts.top);
-    if (!lista.length) return console.log('🐝 Sin resultados.');
-    console.log(`\n🐝 ${lista.length} proyectos\n`);
-    for (const p of lista) {
-      console.log(`  [${String(p.score).padStart(2)}] ${p.nombre.padEnd(32)} ⭐ ${estrellaTxt(p.estrellas).padEnd(5)} ${p.categoria}`);
+    try {
+      const top = parseTopOption(opts.top);
+      const lista = filtrarProyectos(proyectos, {
+        categoria: opts.categoria,
+        lenguaje: opts.lenguaje,
+        licencia: opts.licencia,
+        orden: opts.sort,
+        top,
+      });
+
+      if (opts.json) {
+        console.log(JSON.stringify(lista, null, 2));
+        return;
+      }
+
+      if (!lista.length) {
+        console.log('🐝 Sin resultados.');
+        if (opts.categoria && !CATEGORIAS[opts.categoria.toLowerCase()]) {
+          console.log(
+            `   Categorías válidas: ${Object.keys(CATEGORIAS).join(', ')}`
+          );
+        }
+        return;
+      }
+
+      console.log(`\n🐝 ${lista.length} proyecto${lista.length === 1 ? '' : 's'}\n`);
+      for (const p of lista) {
+        const lang = (p.lenguaje || '-').padEnd(13);
+        console.log(
+          `  [${String(p.score).padStart(2)}] ${p.nombre.padEnd(34)} ⭐ ${formatStars(p.estrellas).padEnd(6)} ${lang} ${p.categoria}`
+        );
+      }
+      console.log();
+    } catch (err) {
+      console.error(`❌ ${err.message}`);
+      process.exit(1);
     }
-    console.log();
   });
 
 program
   .command('search <texto>')
-  .description('Busca por nombre, descripción o categoría')
-  .action((texto) => {
-    const q = texto.toLowerCase();
-    const r = proyectos
-      .filter(p => p.nombre.toLowerCase().includes(q) || p.descripcion.toLowerCase().includes(q) || p.categoria.includes(q))
-      .sort((a, b) => b.score - a.score);
-    if (!r.length) return console.log(`🐝 Nada para "${texto}".`);
-    console.log(`\n🐝 ${r.length} resultados:\n`);
-    for (const p of r) console.log(`  [${String(p.score).padStart(2)}] ${p.nombre.padEnd(32)} ${p.descripcion.slice(0, 55)}`);
-    console.log();
+  .description('Busca por nombre, descripción, categoría, lenguaje o licencia')
+  .option('-n, --top <n>', 'Limitar resultados a los N mejores')
+  .option('--json', 'Salida en formato JSON')
+  .action((texto, opts) => {
+    try {
+      const top = parseTopOption(opts.top);
+      const r = filtrarProyectos(proyectos, { texto, top });
+
+      if (opts.json) {
+        console.log(JSON.stringify(r, null, 2));
+        return;
+      }
+
+      if (!r.length) {
+        console.log(`🐝 Nada para "${texto}".`);
+        return;
+      }
+      console.log(`\n🐝 ${r.length} resultado${r.length === 1 ? '' : 's'}:\n`);
+      for (const p of r) {
+        console.log(
+          `  [${String(p.score).padStart(2)}] ${p.nombre.padEnd(34)} ${p.descripcion.slice(0, 56)}`
+        );
+      }
+      console.log();
+    } catch (err) {
+      console.error(`❌ ${err.message}`);
+      process.exit(1);
+    }
   });
 
 program
   .command('info <id>')
-  .description('Ficha completa de un proyecto')
-  .action((id) => {
-    const p = proyectos.find(x => x.id === id || x.nombre === id);
-    if (!p) { console.log(`🐝 "${id}" no encontrado.`); process.exit(1); }
-    console.log(`\n🐝 ${p.nombre}\n`);
-    console.log(`  ${p.descripcion}\n`);
-    console.log(`  Categoría: ${p.categoria}`);
-    console.log(`  Score:     ${p.score}/100`);
-    console.log(`  Estrellas: ⭐ ${p.estrellas}`);
-    console.log(`  Licencia:  ${p.licencia}`);
-    if (p.url) console.log(`  URL:       ${p.url}`);
-    console.log();
+  .description('Ficha completa de un proyecto (insensible a mayúsculas)')
+  .option('--json', 'Salida en formato JSON')
+  .action((id, opts) => {
+    const { proyecto, sugerencias } = buscarPorIdONombre(proyectos, id);
+    if (!proyecto) {
+      console.error(`🐝 "${id}" no encontrado.`);
+      if (sugerencias.length) {
+        console.error(
+          `   ¿Quizás quisiste decir?: ${sugerencias.map((s) => s.id).join(', ')}`
+        );
+      }
+      process.exit(1);
+    }
+    if (opts.json) {
+      console.log(JSON.stringify(proyecto, null, 2));
+      return;
+    }
+    imprimirFicha(proyecto);
   });
 
 program
   .command('categorias')
-  .description('Lista todas las categorías con su conteo')
-  .action(() => {
-    const c = {};
-    for (const p of proyectos) c[p.categoria] = (c[p.categoria] || 0) + 1;
+  .description('Lista todas las categorías con su slug y conteo')
+  .option('--json', 'Salida en formato JSON')
+  .action((opts) => {
+    const lista = obtenerCategorias(proyectos);
+    if (opts.json) {
+      console.log(JSON.stringify(lista, null, 2));
+      return;
+    }
     console.log('\n🐝 Categorías:\n');
-    for (const [cat, n] of Object.entries(c).sort((a, b) => b[1] - a[1]))
-      console.log(`  ${(CATEGORIAS[cat] || cat).padEnd(24)} ${n}`);
+    for (const c of lista) {
+      console.log(`  ${c.slug.padEnd(18)} ${c.etiqueta.padEnd(26)} ${c.total}`);
+    }
     console.log();
   });
 
@@ -282,32 +404,65 @@ program
   .description('Clona un proyecto del catálogo desde GitHub')
   .option('-d, --dir <ruta>', 'Directorio destino', '.')
   .action((id, opts) => {
-    const p = proyectos.find(x => x.id === id || x.nombre === id);
-    if (!p) {
-      console.log(`🐝 "${id}" no encontrado.`);
+    const { proyecto, sugerencias } = buscarPorIdONombre(proyectos, id);
+    if (!proyecto) {
+      console.error(`🐝 "${id}" no encontrado.`);
+      if (sugerencias.length) {
+        console.error(
+          `   ¿Quizás quisiste decir?: ${sugerencias.map((s) => s.id).join(', ')}`
+        );
+      }
       process.exit(1);
     }
-    if (!p.url) {
-      console.log(`🐝 "${p.nombre}" sin URL en el catálogo.`);
-      console.log(`   Búscalo en: https://github.com/search?q=${encodeURIComponent(p.nombre)}`);
+    const ok = clonarRepositorio(proyecto, opts.dir);
+    if (!ok) process.exit(1);
+  });
+
+program
+  .command('random')
+  .description('Muestra un proyecto aleatorio del catálogo')
+  .option('-c, --categoria <cat>', 'Limitar a una categoría')
+  .option('--json', 'Salida en formato JSON')
+  .action((opts) => {
+    const pool = opts.categoria
+      ? filtrarProyectos(proyectos, { categoria: opts.categoria })
+      : proyectos;
+
+    if (!pool.length) {
+      console.error(`🐝 No hay proyectos en la categoría "${opts.categoria}".`);
       process.exit(1);
     }
-    console.log(`🐝 Clonando ${p.nombre}...`);
-    const r = spawnSync('git', ['clone', p.url, `${opts.dir}/${p.nombre}`], { stdio: 'inherit' });
-    if (r.status === 0) console.log(`\n✅ Listo en ${opts.dir}/${p.nombre}`);
-    else process.exit(1);
+
+    const elegido = pool[Math.floor(Math.random() * pool.length)];
+    if (opts.json) {
+      console.log(JSON.stringify(elegido, null, 2));
+      return;
+    }
+    imprimirFicha(elegido);
+  });
+
+program
+  .command('stats')
+  .description('Muestra estadísticas globales del catálogo')
+  .option('--json', 'Salida en formato JSON')
+  .action((opts) => {
+    if (opts.json) {
+      console.log(JSON.stringify(calcularEstadisticas(proyectos), null, 2));
+      return;
+    }
+    imprimirEstadisticas();
   });
 
 program
   .command('interactive')
   .alias('i')
   .alias('menu')
-  .description('Menú interactivo para explorar el catálogo')
+  .description('Menú interactivo con flechas para explorar el catálogo')
   .action(async () => {
     try {
       await menuPrincipal();
     } catch (err) {
-      if (err.name === 'ExitPromptError') {
+      if (err?.name === 'ExitPromptError') {
         console.log('\n🐝 ¡Hasta pronto!\n');
       } else {
         throw err;
