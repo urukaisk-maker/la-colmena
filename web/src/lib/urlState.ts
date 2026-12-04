@@ -6,7 +6,10 @@ import type { OrdenCampo } from '@/lib/catalogo';
 const URL_CHANGE_EVENT = 'colmena:url-change';
 const VALID_SORTS: readonly OrdenCampo[] = ['score', 'estrellas', 'nombre'];
 
+export type VistaHub = 'catalogo' | 'insights';
+
 export type HubUrlState = {
+  vista: VistaHub;
   busqueda: string;
   categoria: string | null;
   licencia: string | null;
@@ -21,6 +24,7 @@ export type HubUrlState = {
 };
 
 export const DEFAULT_URL_STATE: HubUrlState = {
+  vista: 'catalogo',
   busqueda: '',
   categoria: null,
   licencia: null,
@@ -62,6 +66,9 @@ export function parseUrlState(
 ): HubUrlState {
   if (!search) return DEFAULT_URL_STATE;
   const params = new URLSearchParams(search);
+
+  const vista: VistaHub =
+    params.get('vista') === 'insights' ? 'insights' : 'catalogo';
 
   const busqueda = params.get('q') ?? '';
   const rawCat = params.get('cat');
@@ -105,6 +112,7 @@ export function parseUrlState(
     compararIds.length >= 2 && params.get('ver') !== '0' && !proyectoId;
 
   return {
+    vista,
     busqueda,
     categoria,
     licencia,
@@ -122,6 +130,7 @@ export function parseUrlState(
 export function buildUrlSearch(state: HubUrlState): string {
   const params = new URLSearchParams();
 
+  if (state.vista === 'insights') params.set('vista', 'insights');
   if (state.busqueda.trim()) params.set('q', state.busqueda);
   if (state.categoria) params.set('cat', state.categoria);
   if (state.lenguaje) params.set('lang', state.lenguaje);

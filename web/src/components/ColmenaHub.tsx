@@ -30,6 +30,7 @@ import { ProjectCard } from '@/components/ProjectCard';
 import { ProjectModal } from '@/components/ProjectModal';
 import { CompareTray } from '@/components/CompareTray';
 import { CompareModal } from '@/components/CompareModal';
+import { InsightsPanel } from '@/components/InsightsPanel';
 
 type ColmenaHubProps = {
   proyectos: Proyecto[];
@@ -84,6 +85,7 @@ export function ColmenaHub({ proyectos }: ColmenaHubProps) {
   );
 
   const {
+    vista,
     busqueda,
     categoria,
     licencia,
@@ -329,13 +331,40 @@ export function ColmenaHub({ proyectos }: ColmenaHubProps) {
           </div>
 
           <div className="header-actions">
+            <nav className="view-switch" aria-label="Cambiar vista">
+              <button
+                type="button"
+                className={`view-tab ${vista === 'catalogo' ? 'activo' : ''}`}
+                aria-pressed={vista === 'catalogo'}
+                onClick={() => patchState({ vista: 'catalogo' })}
+              >
+                🐝 Catálogo
+              </button>
+              <button
+                type="button"
+                className={`view-tab ${vista === 'insights' ? 'activo' : ''}`}
+                aria-pressed={vista === 'insights'}
+                onClick={() => patchState({ vista: 'insights' })}
+              >
+                📊 Insights
+              </button>
+            </nav>
+
             <button
               type="button"
               className={`header-btn header-btn-ghost ${
-                soloFavoritos ? 'btn-fav-header-active' : ''
+                soloFavoritos && vista === 'catalogo'
+                  ? 'btn-fav-header-active'
+                  : ''
               }`}
-              aria-pressed={soloFavoritos}
-              onClick={() => patchState({ soloFavoritos: !soloFavoritos })}
+              aria-pressed={soloFavoritos && vista === 'catalogo'}
+              onClick={() =>
+                patchState({
+                  vista: 'catalogo',
+                  soloFavoritos:
+                    vista === 'insights' ? true : !soloFavoritos,
+                })
+              }
               title="Ver tus herramientas guardadas en favoritos"
             >
               ★ Favoritos ({favoritos.length})
@@ -363,6 +392,56 @@ export function ColmenaHub({ proyectos }: ColmenaHubProps) {
       </header>
 
       <main className={`main ${proyectosComparados.length > 0 ? 'has-tray' : ''}`}>
+        {vista === 'insights' ? (
+          <InsightsPanel
+            proyectos={proyectos}
+            onFilterCategoria={(cat) =>
+              patchState({
+                vista: 'catalogo',
+                busqueda: '',
+                categoria: cat,
+                lenguaje: null,
+                licencia: null,
+                soloConWeb: false,
+                soloFavoritos: false,
+              })
+            }
+            onFilterLenguaje={(lang) =>
+              patchState({
+                vista: 'catalogo',
+                busqueda: '',
+                categoria: null,
+                lenguaje: lang,
+                licencia: null,
+                soloConWeb: false,
+                soloFavoritos: false,
+              })
+            }
+            onFilterLicencia={(lic) =>
+              patchState({
+                vista: 'catalogo',
+                busqueda: '',
+                categoria: null,
+                lenguaje: null,
+                licencia: lic,
+                soloConWeb: false,
+                soloFavoritos: false,
+              })
+            }
+            onSelectProyecto={(proj) =>
+              patchState({ proyectoId: proj.id, comparadorAbierto: false })
+            }
+            onCompareTop={(ids) =>
+              patchState({
+                compararIds: ids.slice(0, 3),
+                comparadorAbierto: true,
+                proyectoId: null,
+              })
+            }
+            onBackToCatalog={() => patchState({ vista: 'catalogo' })}
+          />
+        ) : (
+          <>
         <section className="stats-bar" aria-label="Resumen del catálogo">
           <div className="stat-item">
             <span className="stat-value">{stats.total}</span>
@@ -654,6 +733,8 @@ export function ColmenaHub({ proyectos }: ColmenaHubProps) {
             </div>
           )}
         </section>
+          </>
+        )}
       </main>
 
       <footer className="footer">
@@ -724,8 +805,12 @@ export function ColmenaHub({ proyectos }: ColmenaHubProps) {
           shareUrl={projectShareUrl}
           onClose={() => patchState({ proyectoId: null })}
           onSelectProyecto={(proj) => patchState({ proyectoId: proj.id })}
-          onSelectCategoria={(cat) => patchState({ categoria: cat })}
-          onSelectLenguaje={(lang) => patchState({ lenguaje: lang })}
+          onSelectCategoria={(cat) =>
+            patchState({ vista: 'catalogo', categoria: cat })
+          }
+          onSelectLenguaje={(lang) =>
+            patchState({ vista: 'catalogo', lenguaje: lang })
+          }
           onToggleFavorite={toggleFavorite}
           onToggleCompare={handleToggleCompare}
         />
