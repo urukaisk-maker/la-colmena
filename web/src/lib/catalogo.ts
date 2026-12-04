@@ -103,6 +103,8 @@ export type FiltrosCatalogo = {
   licencia: string | null;
   lenguaje: string | null;
   soloConWeb: boolean;
+  soloFavoritos?: boolean;
+  favoritosSet?: ReadonlySet<string>;
   orden: OrdenCampo;
   direccion: 'asc' | 'desc';
 };
@@ -111,9 +113,17 @@ export function matchesBaseFilters(
   proyecto: Proyecto,
   filtros: Pick<
     FiltrosCatalogo,
-    'busqueda' | 'licencia' | 'lenguaje' | 'soloConWeb'
+    | 'busqueda'
+    | 'licencia'
+    | 'lenguaje'
+    | 'soloConWeb'
+    | 'soloFavoritos'
+    | 'favoritosSet'
   >
 ): boolean {
+  if (filtros.soloFavoritos && !filtros.favoritosSet?.has(proyecto.id)) {
+    return false;
+  }
   if (filtros.soloConWeb && !proyecto.web) return false;
   if (filtros.licencia && proyecto.licencia !== filtros.licencia) return false;
   if (filtros.lenguaje && proyecto.lenguaje !== filtros.lenguaje) return false;

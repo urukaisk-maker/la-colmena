@@ -8,12 +8,28 @@ import {
   filterAndSortProyectos,
   formatStars,
   getCategoriaInfo,
+  getCliCommand,
   getLanguagesWithCounts,
   getLicensesWithCounts,
   matchesBaseFilters,
 } from '@/lib/catalogo';
+import {
+  clearFavorites,
+  toggleFavorite,
+  useFavorites,
+} from '@/lib/favoritesStore';
+import {
+  DEFAULT_URL_STATE,
+  type HubUrlState,
+  buildShareUrl,
+  parseUrlState,
+  replaceUrlState,
+  useUrlSearch,
+} from '@/lib/urlState';
 import { ProjectCard } from '@/components/ProjectCard';
 import { ProjectModal } from '@/components/ProjectModal';
+import { CompareTray } from '@/components/CompareTray';
+import { CompareModal } from '@/components/CompareModal';
 
 type ColmenaHubProps = {
   proyectos: Proyecto[];
@@ -26,21 +42,77 @@ const ORDEN_LABELS: Record<OrdenCampo, string> = {
 };
 
 export function ColmenaHub({ proyectos }: ColmenaHubProps) {
-  const [busqueda, setBusqueda] = useState('');
-  const [categoria, setCategoria] = useState<string | null>(null);
-  const [licencia, setLicencia] = useState<string | null>(null);
-  const [lenguaje, setLenguaje] = useState<string | null>(null);
-  const [soloConWeb, setSoloConWeb] = useState(false);
-  const [orden, setOrden] = useState<OrdenCampo>('score');
-  const [direccion, setDireccion] = useState<'asc' | 'desc'>('desc');
-  const [proyectoActivo, setProyectoActivo] = useState<Proyecto | null>(null);
   const [mostrarSubir, setMostrarSubir] = useState(false);
+  const [enlaceVistaCopiado, setEnlaceVistaCopiado] = useState(false);
+  const [favsCliCopiados, setFavsCliCopiados] = useState(false);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
+
+  const favoritos = useFavorites();
+  const favoritosSet = useMemo(() => new Set(favoritos), [favoritos]);
 
   const stats = useMemo(() => computeCatalogStats(proyectos), [proyectos]);
   const licencias = useMemo(() => getLicensesWithCounts(proyectos), [proyectos]);
   const lenguajes = useMemo(() => getLanguagesWithCounts(proyectos), [proyectos]);
+
+  const proyectosById = useMemo(
+    () => new Map(proyectos.map((p) => [p.id, p])),
+    [proyectos]
+  );
+
+  const validSets = useMemo(() => {
+    const ids = new Set(proyectos.map((p) => p.id));
+    const cats = new Set(proyectos.map((p) => p.categoria));
+    const lics = new Set(proyectos.map((p) => p.licencia));
+    const langs = new Set(
+      proyectos.map((p) => p.lenguaje).filter((l): l is string => Boolean(l))
+    );
+    return { ids, cats, lics, langs };
+  }, [proyectos]);
+
+  const rawSearch = useUrlSearch();
+  const urlState = useMemo(
+    () =>
+      parseUrlState(
+        rawSearch,
+        validSets.ids,
+        validSets.cats,
+        validSets.lics,
+        validSets.langs
+      ),
+    [rawSearch, validSets]
+  );
+
+  const {
+    busqueda,
+    categoria,
+    licencia,
+    lenguaje,
+    soloConWeb,
+    soloFavoritos,
+    orden,
+    direccion,
+    proyectoId,
+    compararIds,
+    comparadorAbierto,
+  } = urlState;
+
+  const patchState = useCallback(
+    (patch: Partial<HubUrlState>) => {
+      replaceUrlState({ ...urlState, ...patch });
+    },
+    [urlState]
+  );
+
+  const proyectoActivo = proyectoId ? proyectosById.get(proyectoId) ?? null : null;
+
+  const proyectosComparados = useMemo(
+    () =>
+      compararIds
+        .map((id) => proyectosById.get(id))
+        .filter((p): p is Proyecto => Boolean(p)),
+    [compararIds, proyectosById]
+  );
 
   const categoriasBase = useMemo(() => {
     const totales: Record<string, number> = {};
@@ -54,13 +126,30 @@ export function ColmenaHub({ proyectos }: ColmenaHubProps) {
     const counts: Record<string, number> = {};
     let totalFiltrado = 0;
     for (const p of proyectos) {
-      if (matchesBaseFilters(p, { busqueda, licencia, lenguaje, soloConWeb })) {
+      if (
+        matchesBaseFilters(p, {
+          busqueda,
+          licencia,
+          lenguaje,
+          soloConWeb,
+          soloFavoritos,
+          favoritosSet,
+        })
+      ) {
         counts[p.categoria] = (counts[p.categoria] || 0) + 1;
         totalFiltrado += 1;
       }
     }
     return { counts, totalFiltrado };
-  }, [proyectos, busqueda, licencia, lenguaje, soloConWeb]);
+  }, [
+    proyectos,
+    busqueda,
+    licencia,
+    lenguaje,
+    soloConWeb,
+    soloFavoritos,
+    favoritosSet,
+  ]);
 
   const lista = useMemo(
     () =>
@@ -70,10 +159,23 @@ export function ColmenaHub({ proyectos }: ColmenaHubProps) {
         licencia,
         lenguaje,
         soloConWeb,
+        soloFavoritos,
+        favoritosSet,
         orden,
         direccion,
       }),
-    [proyectos, busqueda, categoria, licencia, lenguaje, soloConWeb, orden, direccion]
+    [
+      proyectos,
+      busqueda,
+      categoria,
+      licencia,
+      lenguaje,
+      soloConWeb,
+      soloFavoritos,
+      favoritosSet,
+      orden,
+      direccion,
+    ]
   );
 
   const relacionados = useMemo(() => {
@@ -88,25 +190,48 @@ export function ColmenaHub({ proyectos }: ColmenaHubProps) {
   }, [proyectos, proyectoActivo]);
 
   const hayFiltrosActivos = Boolean(
-    busqueda.trim() || categoria || licencia || lenguaje || soloConWeb
+    busqueda.trim() || categoria || licencia || lenguaje || soloConWeb || soloFavoritos
   );
 
   const limpiarFiltros = useCallback(() => {
-    setBusqueda('');
-    setCategoria(null);
-    setLicencia(null);
-    setLenguaje(null);
-    setSoloConWeb(false);
-  }, []);
+    patchState({
+      busqueda: '',
+      categoria: null,
+      licencia: null,
+      lenguaje: null,
+      soloConWeb: false,
+      soloFavoritos: false,
+    });
+  }, [patchState]);
 
   const handleSortClick = (campo: OrdenCampo) => {
     if (orden === campo) {
-      setDireccion((d) => (d === 'desc' ? 'asc' : 'desc'));
+      patchState({ direccion: direccion === 'desc' ? 'asc' : 'desc' });
     } else {
-      setOrden(campo);
-      setDireccion(campo === 'nombre' ? 'asc' : 'desc');
+      patchState({
+        orden: campo,
+        direccion: campo === 'nombre' ? 'asc' : 'desc',
+      });
     }
   };
+
+  const handleToggleCompare = useCallback(
+    (id: string) => {
+      if (compararIds.includes(id)) {
+        const nextIds = compararIds.filter((x) => x !== id);
+        patchState({
+          compararIds: nextIds,
+          comparadorAbierto: comparadorAbierto && nextIds.length >= 2,
+        });
+      } else if (compararIds.length < 3) {
+        patchState({
+          compararIds: [...compararIds, id],
+          comparadorAbierto: false,
+        });
+      }
+    },
+    [compararIds, comparadorAbierto, patchState]
+  );
 
   const abrirAleatorio = () => {
     const pool = lista.length > 0 ? lista : proyectos;
@@ -116,12 +241,37 @@ export function ColmenaHub({ proyectos }: ColmenaHubProps) {
         ? pool.filter((p) => p.id !== proyectoActivo.id)
         : pool;
     const elegido = candidatos[Math.floor(Math.random() * candidatos.length)];
-    setProyectoActivo(elegido);
+    patchState({ proyectoId: elegido.id, comparadorAbierto: false });
   };
+
+  const copiarEnlaceVista = async () => {
+    try {
+      await navigator.clipboard.writeText(buildShareUrl(urlState));
+      setEnlaceVistaCopiado(true);
+      window.setTimeout(() => setEnlaceVistaCopiado(false), 1800);
+    } catch {
+      // Clipboard API no disponible
+    }
+  };
+
+  const copiarComandosFavoritos = async () => {
+    const favProjects = proyectos.filter((p) => favoritosSet.has(p.id));
+    if (favProjects.length === 0) return;
+    const script = favProjects.map((p) => getCliCommand(p)).join('\n');
+    try {
+      await navigator.clipboard.writeText(script);
+      setFavsCliCopiados(true);
+      window.setTimeout(() => setFavsCliCopiados(false), 2000);
+    } catch {
+      // Clipboard API no disponible
+    }
+  };
+
+  const modalAbierto = Boolean(proyectoActivo || comparadorAbierto);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (proyectoActivo) return;
+      if (modalAbierto) return;
       const target = event.target as HTMLElement | null;
       const isTyping =
         target instanceof HTMLInputElement ||
@@ -137,7 +287,7 @@ export function ColmenaHub({ proyectos }: ColmenaHubProps) {
         document.activeElement === searchInputRef.current
       ) {
         if (busqueda) {
-          setBusqueda('');
+          patchState({ busqueda: '' });
         } else {
           searchInputRef.current?.blur();
         }
@@ -154,7 +304,17 @@ export function ColmenaHub({ proyectos }: ColmenaHubProps) {
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('scroll', handleScroll);
     };
-  }, [busqueda, proyectoActivo]);
+  }, [busqueda, modalAbierto, patchState]);
+
+  const compareShareUrl = buildShareUrl({
+    ...DEFAULT_URL_STATE,
+    compararIds,
+    comparadorAbierto: true,
+  });
+
+  const projectShareUrl = proyectoActivo
+    ? buildShareUrl({ ...DEFAULT_URL_STATE, proyectoId: proyectoActivo.id })
+    : '';
 
   return (
     <>
@@ -171,12 +331,25 @@ export function ColmenaHub({ proyectos }: ColmenaHubProps) {
           <div className="header-actions">
             <button
               type="button"
+              className={`header-btn header-btn-ghost ${
+                soloFavoritos ? 'btn-fav-header-active' : ''
+              }`}
+              aria-pressed={soloFavoritos}
+              onClick={() => patchState({ soloFavoritos: !soloFavoritos })}
+              title="Ver tus herramientas guardadas en favoritos"
+            >
+              ★ Favoritos ({favoritos.length})
+            </button>
+
+            <button
+              type="button"
               className="header-btn"
               onClick={abrirAleatorio}
               title="Descubrir una herramienta aleatoria"
             >
               🎲 Aleatorio
             </button>
+
             <a
               href="https://github.com/urukaisk-maker/la-colmena"
               target="_blank"
@@ -189,7 +362,7 @@ export function ColmenaHub({ proyectos }: ColmenaHubProps) {
         </div>
       </header>
 
-      <main className="main">
+      <main className={`main ${proyectosComparados.length > 0 ? 'has-tray' : ''}`}>
         <section className="stats-bar" aria-label="Resumen del catálogo">
           <div className="stat-item">
             <span className="stat-value">{stats.total}</span>
@@ -228,14 +401,14 @@ export function ColmenaHub({ proyectos }: ColmenaHubProps) {
               className="buscador"
               placeholder="Buscar por nombre, descripción, categoría, lenguaje o licencia..."
               value={busqueda}
-              onChange={(e) => setBusqueda(e.target.value)}
+              onChange={(e) => patchState({ busqueda: e.target.value })}
             />
             {busqueda ? (
               <button
                 type="button"
                 className="search-clear"
                 onClick={() => {
-                  setBusqueda('');
+                  patchState({ busqueda: '' });
                   searchInputRef.current?.focus();
                 }}
                 aria-label="Limpiar búsqueda"
@@ -254,7 +427,7 @@ export function ColmenaHub({ proyectos }: ColmenaHubProps) {
               type="button"
               className={`chip ${categoria === null ? 'activo' : ''}`}
               aria-pressed={categoria === null}
-              onClick={() => setCategoria(null)}
+              onClick={() => patchState({ categoria: null })}
             >
               Todas ({conteosCategoria.totalFiltrado})
             </button>
@@ -270,7 +443,7 @@ export function ColmenaHub({ proyectos }: ColmenaHubProps) {
                     count === 0 && !isActive ? 'chip-empty' : ''
                   }`}
                   aria-pressed={isActive}
-                  onClick={() => setCategoria(isActive ? null : cat)}
+                  onClick={() => patchState({ categoria: isActive ? null : cat })}
                 >
                   {info.etiqueta} ({count})
                 </button>
@@ -310,7 +483,7 @@ export function ColmenaHub({ proyectos }: ColmenaHubProps) {
                 id="filtro-lenguaje"
                 className="filter-select"
                 value={lenguaje ?? ''}
-                onChange={(e) => setLenguaje(e.target.value || null)}
+                onChange={(e) => patchState({ lenguaje: e.target.value || null })}
               >
                 <option value="">Todos los lenguajes</option>
                 {lenguajes.map(([lang, n]) => (
@@ -327,7 +500,7 @@ export function ColmenaHub({ proyectos }: ColmenaHubProps) {
                 id="filtro-licencia"
                 className="filter-select"
                 value={licencia ?? ''}
-                onChange={(e) => setLicencia(e.target.value || null)}
+                onChange={(e) => patchState({ licencia: e.target.value || null })}
               >
                 <option value="">Todas las licencias</option>
                 {licencias.map(([lic, n]) => (
@@ -341,9 +514,18 @@ export function ColmenaHub({ proyectos }: ColmenaHubProps) {
                 type="button"
                 className={`filter-toggle ${soloConWeb ? 'activo' : ''}`}
                 aria-pressed={soloConWeb}
-                onClick={() => setSoloConWeb((v) => !v)}
+                onClick={() => patchState({ soloConWeb: !soloConWeb })}
               >
                 🌐 Con demo/web ({stats.conWeb})
+              </button>
+
+              <button
+                type="button"
+                className={`filter-toggle ${soloFavoritos ? 'activo' : ''}`}
+                aria-pressed={soloFavoritos}
+                onClick={() => patchState({ soloFavoritos: !soloFavoritos })}
+              >
+                ★ Solo favoritos ({favoritos.length})
               </button>
             </div>
           </div>
@@ -354,6 +536,12 @@ export function ColmenaHub({ proyectos }: ColmenaHubProps) {
             {lista.length === stats.total
               ? `${lista.length} herramientas`
               : `Mostrando ${lista.length} de ${stats.total} herramientas`}
+            {soloFavoritos && (
+              <span className="active-cat-hint">
+                {' '}
+                · <strong>★ Favoritos</strong>
+              </span>
+            )}
             {categoria && (
               <span className="active-cat-hint">
                 {' '}
@@ -368,15 +556,49 @@ export function ColmenaHub({ proyectos }: ColmenaHubProps) {
             )}
           </p>
 
-          {hayFiltrosActivos && (
+          <div className="results-actions">
+            {soloFavoritos && favoritos.length > 0 && (
+              <>
+                <button
+                  type="button"
+                  className={`clear-filters-btn ${favsCliCopiados ? 'btn-copied' : ''}`}
+                  onClick={copiarComandosFavoritos}
+                  title="Copiar todos los comandos colmena clone de tus favoritos"
+                >
+                  {favsCliCopiados
+                    ? '✓ Comandos copiados'
+                    : '📋 Copiar CLI de favoritos'}
+                </button>
+                <button
+                  type="button"
+                  className="clear-filters-btn"
+                  onClick={clearFavorites}
+                  title="Vaciar lista de favoritos"
+                >
+                  Vaciar favoritos
+                </button>
+              </>
+            )}
+
             <button
               type="button"
-              className="clear-filters-btn"
-              onClick={limpiarFiltros}
+              className={`clear-filters-btn ${enlaceVistaCopiado ? 'btn-copied' : ''}`}
+              onClick={copiarEnlaceVista}
+              title="Copiar URL con los filtros actuales"
             >
-              ✕ Limpiar filtros
+              {enlaceVistaCopiado ? '✓ Enlace copiado' : '🔗 Compartir vista'}
             </button>
-          )}
+
+            {hayFiltrosActivos && (
+              <button
+                type="button"
+                className="clear-filters-btn"
+                onClick={limpiarFiltros}
+              >
+                ✕ Limpiar filtros
+              </button>
+            )}
+          </div>
         </div>
 
         <section aria-labelledby="catalogo-heading">
@@ -387,20 +609,28 @@ export function ColmenaHub({ proyectos }: ColmenaHubProps) {
           {lista.length === 0 ? (
             <div className="vacio">
               <p className="vacio-emoji" aria-hidden="true">
-                🐝
+                {soloFavoritos && favoritos.length === 0 ? '⭐' : '🐝'}
               </p>
-              <p className="vacio-title">Sin resultados con los filtros actuales</p>
-              {busqueda.trim() && (
-                <p className="vacio-sub">
-                  No se encontraron coincidencias para &laquo;{busqueda.trim()}&raquo;.
-                </p>
-              )}
+              <p className="vacio-title">
+                {soloFavoritos && favoritos.length === 0
+                  ? 'Aún no tienes herramientas en favoritos'
+                  : 'Sin resultados con los filtros actuales'}
+              </p>
+              <p className="vacio-sub">
+                {soloFavoritos && favoritos.length === 0
+                  ? 'Pulsa ☆ en cualquier tarjeta para guardarla aquí y tenerla siempre a mano.'
+                  : busqueda.trim()
+                    ? `No se encontraron coincidencias para «${busqueda.trim()}».`
+                    : 'Prueba ajustando la categoría, el lenguaje o la licencia.'}
+              </p>
               <button
                 type="button"
                 className="btn-primary vacio-btn"
                 onClick={limpiarFiltros}
               >
-                Restablecer filtros
+                {soloFavoritos && favoritos.length === 0
+                  ? 'Explorar catálogo completo'
+                  : 'Restablecer filtros'}
               </button>
             </div>
           ) : (
@@ -409,9 +639,16 @@ export function ColmenaHub({ proyectos }: ColmenaHubProps) {
                 <ProjectCard
                   key={p.id}
                   proyecto={p}
-                  onSelect={setProyectoActivo}
-                  onSelectCategoria={(cat) => setCategoria(cat)}
-                  onSelectLenguaje={(lang) => setLenguaje(lang)}
+                  isFavorite={favoritosSet.has(p.id)}
+                  isCompared={compararIds.includes(p.id)}
+                  compareFull={compararIds.length >= 3}
+                  onSelect={(proj) =>
+                    patchState({ proyectoId: proj.id, comparadorAbierto: false })
+                  }
+                  onSelectCategoria={(cat) => patchState({ categoria: cat })}
+                  onSelectLenguaje={(lang) => patchState({ lenguaje: lang })}
+                  onToggleFavorite={toggleFavorite}
+                  onToggleCompare={handleToggleCompare}
                 />
               ))}
             </div>
@@ -454,10 +691,21 @@ export function ColmenaHub({ proyectos }: ColmenaHubProps) {
         </p>
       </footer>
 
+      <CompareTray
+        proyectos={proyectosComparados}
+        onRemove={(id) => handleToggleCompare(id)}
+        onClear={() => patchState({ compararIds: [], comparadorAbierto: false })}
+        onOpenCompare={() =>
+          patchState({ comparadorAbierto: true, proyectoId: null })
+        }
+      />
+
       {mostrarSubir && (
         <button
           type="button"
-          className="back-to-top"
+          className={`back-to-top ${
+            proyectosComparados.length > 0 ? 'back-to-top-lifted' : ''
+          }`}
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Volver arriba"
           title="Volver arriba"
@@ -470,10 +718,30 @@ export function ColmenaHub({ proyectos }: ColmenaHubProps) {
         <ProjectModal
           proyecto={proyectoActivo}
           relacionados={relacionados}
-          onClose={() => setProyectoActivo(null)}
-          onSelectProyecto={setProyectoActivo}
-          onSelectCategoria={(cat) => setCategoria(cat)}
-          onSelectLenguaje={(lang) => setLenguaje(lang)}
+          isFavorite={favoritosSet.has(proyectoActivo.id)}
+          isCompared={compararIds.includes(proyectoActivo.id)}
+          compareFull={compararIds.length >= 3}
+          shareUrl={projectShareUrl}
+          onClose={() => patchState({ proyectoId: null })}
+          onSelectProyecto={(proj) => patchState({ proyectoId: proj.id })}
+          onSelectCategoria={(cat) => patchState({ categoria: cat })}
+          onSelectLenguaje={(lang) => patchState({ lenguaje: lang })}
+          onToggleFavorite={toggleFavorite}
+          onToggleCompare={handleToggleCompare}
+        />
+      )}
+
+      {comparadorAbierto && proyectosComparados.length >= 2 && (
+        <CompareModal
+          proyectos={proyectosComparados}
+          favoritosSet={favoritosSet}
+          shareUrl={compareShareUrl}
+          onToggleFavorite={toggleFavorite}
+          onRemove={(id) => handleToggleCompare(id)}
+          onSelectProyecto={(proj) =>
+            patchState({ proyectoId: proj.id, comparadorAbierto: false })
+          }
+          onClose={() => patchState({ comparadorAbierto: false })}
         />
       )}
     </>
